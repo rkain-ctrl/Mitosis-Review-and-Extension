@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitosis, Step by Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b111d);--ink:light-dark(#12203a,#e6edf8);--soft:light-dark(#5a6680,#9fb0c8);--panel:light-dark(#f3f6f9,#131c2c);--line:light-dark(#d6dde6,#26324a);--nuc:light-dark(#f3f7fc,#101a2b);--acc:#1f8a4c;--gold:#e6a700;--btn:light-dark(#12203a,#e6edf8);--btnink:light-dark(#ffffff,#0b111d);
+--cyto:light-dark(#fcf1ea,#2a2129);--mem:light-dark(#c98a6a,#d79c7d);--nucf:light-dark(#e8eef9,#1b2740);--env:light-dark(#6f86b8,#93abdc);--mt:light-dark(#3f8f5c,#62c98a);--wall:light-dark(#6f9a46,#8fc265);--prok:light-dark(#eaf3e1,#1d2a1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.hdr{display:flex;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative}
+h1{font:800 clamp(18px,2vw,22px)/1.1 Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 10px}
+h3{font:800 15px/1.2 Archivo,sans-serif;margin:0 0 6px}
+h3 small{font:400 12px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.tabs{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.tabs button{min-height:44px;font-size:15px;padding:0 11px}
+.tabs button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);margin-right:6px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.tabs button[aria-selected=true] b{background:var(--acc);color:#fff}
+.tools{display:flex;gap:6px;position:relative}
+#setBtn{width:44px;padding:0;font-size:20px}
+.pop{position:absolute;right:0;top:52px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:grid;gap:8px;width:250px}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+.opt input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+input[type=range]{width:130px;accent-color:var(--acc);height:44px}
+.stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:10px;padding:10px 12px}
+.col{display:flex;flex-direction:column;min-height:0}
+.fig{position:relative;flex:1;min-height:230px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 95% at 50% 42%,light-dark(#fbfcfe,#121c2e) 0%,var(--nuc) 70%);border:1px solid var(--line)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro{position:absolute;inset:6px 8px;border-radius:14px;border:1px solid var(--line);background:#fbfcfe;color:#12203a;transition:opacity .7s ease 1.05s;z-index:4;overflow:hidden}
+#intro svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);transform-origin:0 0;transition:transform 1.7s cubic-bezier(.55,0,.25,1)}
+#intro.zoom{opacity:0;pointer-events:none}
+#intro.zoom .introbar{opacity:0}
+.introbar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;background:#eef2f7;border-top:1px solid #d6dde6;transition:opacity .3s}
+.introbar span{font-size:15px;line-height:1.25}
+#introGo{background:var(--acc);border-color:var(--acc);color:#fff;white-space:nowrap;min-height:48px;font-size:17px;padding:0 22px;animation:cta 1.6s ease-in-out infinite}
+@keyframes cta{50%{box-shadow:0 0 0 8px rgba(31,138,76,.25)}}
+.strip{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;flex:none}
+.nav{display:flex;gap:6px}
+#play{background:var(--acc);border-color:var(--acc);color:#fff;min-width:90px}
+#play.ready{animation:cta 1.6s ease-in-out infinite}
+#steps{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp>small{font-size:11px;font-weight:700;color:var(--soft);letter-spacing:.03em;padding-left:2px}
+.grp>div{display:flex;gap:3px}
+.st{min-height:44px;min-width:34px;padding:0 3px;font-size:14px;position:relative;overflow:hidden;box-shadow:inset 0 4px 0 var(--pc,#8a94a6)}
+.st i{position:absolute;left:0;bottom:0;height:4px;background:var(--acc);width:0}
+.st.done{border-color:var(--acc);color:var(--acc)}
+.st.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.on i{background:#fff}
+.cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);flex:none;height:auto;overflow:visible}
+.cap .ph{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#phs{display:inline-flex;align-items:center;gap:6px}#phs::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--pc,#8a94a6)}
+.cap .ph .rt{display:flex;align-items:center;gap:8px}
+#say1{min-height:36px;padding:0 10px;font-size:14px;border-radius:999px}
+#uBtn{min-height:36px;padding:0 10px;font-size:13px;font-weight:400;border-radius:999px;color:var(--soft);background:transparent}
+#uBtn[aria-expanded=true]{color:var(--ink);border-color:var(--soft)}
+.cap{position:relative}
+.upop{position:absolute;right:10px;bottom:calc(100% + 6px);max-width:440px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.18);z-index:6;color:var(--ink)}
+.upop p{margin:0 0 4px}.upop p:last-child{margin:0}
+.optnote{font-size:13px;color:var(--soft);margin:0 0 6px}
+#cnt{color:var(--soft);font-weight:400;white-space:nowrap}
+#ttl{font:800 clamp(18px,2vw,22px)/1.15 Archivo,sans-serif;margin:2px 0 4px}
+#say{font-size:clamp(15px,1.5vw,17px);line-height:1.4;margin:0}
+.link{margin:6px 0 0;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,#19d3b0 18%,var(--bg));border-left:4px solid #13b394;font-size:15px;line-height:1.35}
+.link:empty{display:none}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0}
+.map svg{display:block;width:100%;height:auto;max-height:120px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.map p{margin:4px 0 8px;font-size:13px;line-height:1.25}
+.zout{width:100%;min-height:40px;margin-bottom:10px;font-size:14px;background:var(--bg)}
+.chk{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;align-items:center;padding:2px 8px;min-height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);transition:background .4s,border-color .4s}
+.chk .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font:800 14px/1 sans-serif;color:transparent;transition:all .3s}
+.chk li b{font-size:15px;line-height:1.2}
+.chk li small{font-size:12px;font-weight:400;color:var(--soft)}
+.chk li.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.chk li.done .box{background:var(--acc);border-color:var(--acc);color:#fff}
+.chk li.new{animation:pop .7s ease}
+@keyframes pop{35%{transform:scale(1.05)}}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:2px 0 8px}
+.tally span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 7px;font-size:13px;line-height:1.25}
+.tally b{font-size:16px;display:block}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.predbar{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:var(--bg);border:2px solid var(--gold);border-radius:12px;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-size:15px;line-height:1.3}
+.predbar .k{color:light-dark(#7a5c00,#f1c75b);font-size:12px;font-weight:800;letter-spacing:.04em}
+.predbar .po{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.predbar .po button{min-height:40px;font-size:14px;background:var(--panel);text-align:left}
+.predbar .po button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.predbar .po button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.predbar .fbk{margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.predbar .fbk span{flex:1 1 260px}
+.predbar .fbk button{background:var(--acc);border-color:var(--acc);color:#fff;min-height:40px}
+.predbar .skip{float:right;min-height:30px;font-size:13px;padding:0 10px;background:transparent;border:0;color:var(--soft)}
+/* lead vs lag + lab */
+.wrap2{flex:1;min-height:0;overflow:auto;padding:10px 12px}
+.ll{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;max-width:1300px;margin:0 auto}
+.seg2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.seg2 button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.fig2{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 95% at 50% 42%,light-dark(#fbfcfe,#121c2e) 0%,var(--nuc) 70%);border:1px solid var(--line);aspect-ratio:1000/440}
+.fig2 canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:15px}
+.ctl input[type=range]{width:min(340px,60vw)}
+.ctl .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.card+.card{margin-top:10px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3}
+.cmp th{font:800 14px Archivo,sans-serif;text-align:left;padding:4px 6px}
+.cmp td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{color:var(--soft);font-weight:700;font-size:13px;width:34%}
+.cmp .same{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.fork2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fork2>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13.5px;line-height:1.3}
+.fork2 b{display:block;font:800 14px Archivo,sans-serif;margin-bottom:2px}
+.rule{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:4px solid var(--gold);background:var(--bg);font-size:14.5px;line-height:1.35}
+.drq{font:800 clamp(17px,2vw,20px)/1.3 Archivo,sans-serif;margin:0 0 8px}
+.drfb{margin-top:8px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--acc);background:var(--bg);font-size:15px;line-height:1.35}
+.drfb.no{border-left-color:#c92a2a}
+.drbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.drbtns button{min-width:120px;font-size:17px}
+.drbtns button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.drbtns button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.pips{display:flex;gap:4px;margin:4px 0 8px}
+.pips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.pips i.g{background:var(--acc);border-color:var(--acc)}.pips i.r{background:#c92a2a;border-color:#c92a2a}.pips i.o{border-color:var(--ink)}
+.kos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kos button{min-height:46px;text-align:left;font-size:14.5px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kos button[aria-pressed=true]{background:#c92a2a;border-color:#c92a2a;color:#fff}
+.kos button .mk{font-size:12px;font-weight:800;color:var(--acc)}
+.kos button[aria-pressed=true] .mk{color:#fff}
+.plist{display:grid;gap:6px;margin-top:6px}
+.plist button{text-align:left;min-height:44px;padding:6px 10px;font-weight:400;line-height:1.3;background:var(--bg)}
+.plist button.sel{border-color:var(--btn);box-shadow:inset 0 0 0 1.5px var(--btn)}
+.plist button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.plist button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14.5px;margin-top:6px}
+.readout b{text-align:right}
+.ok{color:var(--acc)}.bad{color:#c92a2a}.meh{color:light-dark(#9a6b00,#f1c75b)}
+/* review */
+.revwrap{flex:1;min-height:0;overflow:auto;padding:14px 12px}
+.rv{max-width:900px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,26px)}
+.rvtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rvtop span{color:var(--soft);font-size:15px}
+.rvbar{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:6px 0 16px}
+.rvbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.rvq h3{font:800 clamp(18px,2.2vw,22px)/1.3 Archivo,sans-serif;margin:0 0 12px}
+.rvo{display:grid;gap:8px}
+.rvo button{text-align:left;min-height:50px;padding:8px 14px;font-weight:700;line-height:1.3;display:flex;gap:12px;align-items:center;background:var(--bg)}
+.rvo button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.rvo button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.rvo button.right b{background:var(--acc);border-color:var(--acc);color:#fff}
+.rvo button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.rvo button.wrong b{background:#c92a2a;border-color:#c92a2a;color:#fff}
+.rvo button:disabled{opacity:1;cursor:default}
+.rvx{margin-top:12px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--acc);background:var(--bg)}
+.rvx p{margin:0 0 10px}
+.rvx.no{border-left-color:#c92a2a}
+.rvx button{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.tapfig{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(120% 95% at 50% 42%,light-dark(#fbfcfe,#121c2e) 0%,var(--nuc) 70%);border:1px solid var(--line);aspect-ratio:1000/470;margin-bottom:8px;cursor:crosshair}
+.tapfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px;align-items:center}
+.seq span{padding:8px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.seq span.bad{background:#c92a2a}
+.seq em{color:var(--soft);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool button{background:var(--bg);font-weight:400;line-height:1.25;padding:6px 12px;text-align:left}
+.seqtools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.seqtools button{min-height:38px;font-size:14px}
+.rvnav{display:flex;justify-content:space-between;margin-top:16px}
+#rvnext{background:var(--acc);border-color:var(--acc);color:#fff}
+/* extension */
+.ext{max-width:1200px;margin:0 auto}
+.exhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px;flex-wrap:wrap;margin-bottom:10px}
+.exhead h2{margin:0}.exhead p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.excases{display:flex;gap:6px;flex-wrap:wrap}
+.excases button[aria-current=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.excases button.fin{border-color:var(--acc)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.brief,.exq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.brief h3{font:800 19px/1.2 Archivo,sans-serif;margin:2px 0 8px}
+.brief .kick{font-size:12px;font-weight:700;letter-spacing:.02em;color:#13b394}
+.brief p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.brief figure{margin:8px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.brief figure svg{display:block;width:100%;height:auto}
+.brief figcaption{font-size:12.5px;color:#4a5568;padding:4px 4px 2px;line-height:1.35}
+.exq h3{font:800 clamp(17px,2vw,20px)/1.3 Archivo,sans-serif;margin:0 0 10px}
+.exq .rvo button{min-height:48px;font-weight:400}
+.exnav{display:flex;justify-content:space-between;margin-top:12px}
+.exnav .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.exprog{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:6px}
+/* modals + card */
+.modal{position:fixed;inset:0;background:rgba(10,16,30,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--bg);border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.key{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:15px}
+.key svg{width:52px;height:30px}
+.try{margin:0;padding-left:1.2em}
+.try li{margin-bottom:6px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px;margin:14px 0}
+kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg);white-space:nowrap}
+.cbox{max-width:760px;padding:12px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cardfields{display:flex;gap:10px;align-items:end;margin:0 0 10px;flex-wrap:wrap}
+.cardfields label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--soft);gap:3px}
+.cardfields input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg);color:var(--ink)}
+.cardfields .nm{flex:none;width:120px}.cardfields .pd{width:84px;flex:none}.cardfields .nm input{text-transform:uppercase}.cardfields #cardClose{margin-left:auto;flex:none}
+.rc{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:14px 18px}
+.rchead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rckick{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--acc)}
+.rcname{font-weight:800;font-size:clamp(20px,3vw,26px);line-height:1.2;margin-top:4px}
+.rcname.empty{color:#d64545;font-size:17px}
+.rcmeta{font-size:13.5px;color:var(--soft);margin-top:2px}
+.rcbig{text-align:center;min-width:96px}.rcbig b{display:block;font-weight:800;font-size:40px;line-height:1}.rcbig small{font-size:12.5px;color:var(--soft)}
+.rcscores{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;margin:8px 0 2px}
+.rcwarn{background:light-dark(#fdf2e3,#2b2312);border-left:4px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:14px;margin:8px 0}
+.rctopics{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.rctopics td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.rctopics td.n{width:40%}.rctopics td.s{white-space:nowrap;text-align:right;width:64px;color:var(--soft)}
+.rcbar{height:10px;background:var(--panel);border-radius:6px;overflow:hidden;min-width:60px}.rcbar i{display:block;height:100%;border-radius:6px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.chip.g{background:#dff5e9;color:#137a48}.chip.y{background:#fdf0c4;color:#7a5c00}.chip.r{background:#fde3e3;color:#a32020}.chip.n{background:#eef1f5;color:#5a6680}
+.rcrev{margin-top:10px;font-size:14.5px}.rcrev p{margin:0 0 6px}
+.rcrev button{min-height:36px;margin:0 6px 6px 0;font-size:14px;padding:0 10px}
+.rcfoot{font-size:12px;color:var(--soft);margin-top:8px}
+.cardBtn{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+[hidden]{display:none!important}
+@media (max-width:1120px){h1{font-size:16px}.hdr{gap:6px 10px;padding:6px 10px}.tabs{gap:5px}.tabs button{font-size:14px;padding:0 8px}.tabs button b{width:20px;height:20px;margin-right:5px;font-size:12px}#keyBtn{padding:0 10px;font-size:14px}}
+@media (max-height:820px) and (min-width:901px){.stage{padding:8px 10px;gap:8px}.cap{padding:8px 12px;margin-top:6px}#ttl{font-size:18px}#say{font-size:15px;line-height:1.35}.link{font-size:14px;margin-top:5px;padding:4px 8px}.strip{margin-top:6px}.st,.nav button{min-height:40px}.side{padding:8px 10px}.map svg{max-height:84px}.chk{gap:3px;margin-bottom:6px}.chk li{min-height:28px;padding:1px 7px}.chk li b{font-size:14px}}
+@media (max-width:900px),(max-height:560px){.app{height:auto;min-height:100dvh}.stage{grid-template-columns:1fr}.fig{flex:none;height:auto;aspect-ratio:1000/520;min-height:0}
+  .side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;overflow:visible}.side .tallyw{grid-column:1/-1}
+  #intro{inset:0;bottom:auto;height:100%}}
+@media (max-width:900px){h1{flex-basis:100%;font-size:17px}.tabs{justify-content:flex-start}.ll{grid-template-columns:1fr}.exgrid{grid-template-columns:1fr}}
+@media (max-width:600px){.side{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.tabs button{font-size:14px;padding:0 9px}.introbar span{font-size:13px}.kos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#intro svg,#intro{transition:none}#introGo,#play.ready{animation:none}.chk li.new{animation:none}}
+.stainbtn{position:absolute;right:10px;top:10px;z-index:2;min-height:38px;font-size:14px;padding:0 12px;background:var(--bg);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.stainbtn[aria-pressed=true]{background:#0b1220;color:#8fe3a8;border-color:#2e7d4f}
+.fig.stain{background:#04060b}
+.phrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.phrow button{min-height:42px;font-size:14.5px;box-shadow:inset 0 4px 0 var(--pc,#8a94a6)}
+.phrow button[aria-pressed=true],#styRow button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.clue{margin:0;padding-left:1.1em;font-size:14.5px;line-height:1.35}.clue li{margin-bottom:4px}
+.cmp td{font-size:13.5px}
+.cmp .hl td{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.drbtns button{min-width:0;font-size:16px;flex:1 1 150px}
+.drhint{margin-top:8px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--gold);background:var(--bg);font-size:15px}
+#enzL li{min-height:30px}#enzL li b{font-size:14.5px}
+@media (max-width:900px),(max-height:560px){.side>div:nth-child(2){grid-column:span 2}#enzL{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.side>div:nth-child(2){grid-column:auto}#enzL{grid-template-columns:1fr}}
+.idres{margin-bottom:8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#c92a2a 12%,transparent);border-left:4px solid #c92a2a;font-size:15px;font-weight:700}.idres b{color:#c92a2a}
+#kOut .readout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:10px}#kOut .readout b{text-align:right}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hdr">
+  <h1>Mitosis (M phase)</h1>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tabS" aria-selected="true"><b>1</b> Step by step</button>
+    <button type="button" role="tab" id="tabL" aria-selected="false"><b>2</b> Name that phase</button>
+    <button type="button" role="tab" id="tabK" aria-selected="false"><b>3</b> Break-it lab</button>
+    <button type="button" role="tab" id="tabR" aria-selected="false"><b>4</b> Review</button>
+    <button type="button" role="tab" id="tabE" aria-selected="false"><b>5</b> Extension</button>
+  </div>
+  <div class="tools">
+    <button id="keyBtn" type="button">Key &amp; tips</button>
+    <button id="setBtn" type="button" aria-expanded="false" aria-controls="setPop" aria-label="Settings">⚙</button>
+    <div class="pop" id="setPop" hidden>
+      <label class="opt">Speed <input id="sp" type="range" min="0.4" max="2" step="0.05" value="1" aria-label="Playback speed"></label>
+      <label class="opt"><input id="hold" type="checkbox" checked> Pause after each step</label>
+      <label class="opt"><input id="auto" type="checkbox"> Read each step aloud</label>
+      <label class="opt"><input id="predOn" type="checkbox"> Predict before key steps</label>
+      <button id="zm" type="button">Show the cell cycle again</button>
+      <button id="fs" type="button">Full screen</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="secS">
+  <div class="col">
+    <div class="fig" id="fig">
+      <canvas id="cv" aria-label="Animated dividing cell. The caption below describes each step."></canvas>
+      <button type="button" id="stainBtn" class="stainbtn" aria-pressed="false">🔬 Stained-slide view</button>
+      <div id="pred" class="predbar" hidden aria-live="polite"></div>
+      <div id="intro">
+        <svg id="isvg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The cell cycle with M phase highlighted"></svg>
+        <div class="introbar"><span id="introMsg">Tap each phase to review it. Then zoom into <b>M phase</b>, where the cell divides.</span><button id="introGo" type="button">Zoom into M phase ▶</button></div>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="nav">
+        <button id="back" type="button" aria-label="Previous step">◀</button>
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button" aria-label="Next step">▶</button>
+      </div>
+      <div id="steps" aria-label="Steps"></div>
+    </div>
+    <div class="cap">
+      <div class="ph"><span id="phs"></span><span class="rt"><span id="cnt"></span><button id="uBtn" type="button" hidden aria-expanded="false">🔗 Earlier units</button><button id="say1" type="button" aria-label="Read this step aloud">🔊 Read</button></span></div>
+      <div id="ttl"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="link" id="lnk"></div>
+      <div id="uPop" class="upop" hidden role="note"></div>
+    </div>
+  </div>
+  <aside class="side" aria-label="Location and checklist">
+    <div class="map"><h3>You are here</h3>
+      <svg id="msvg" viewBox="0 0 300 120" role="img" aria-label="Where this step falls in M phase"></svg>
+      <p id="mapTxt"></p>
+      <button id="zout" type="button" class="zout">⤢ Zoom out to the cell cycle</button>
+    </div>
+    <div><h3>Mitosis checklist <small>✓ when it happens</small></h3><ul class="chk" id="enzL"></ul></div>
+  </aside>
+</main>
+
+<main class="wrap2" id="secL" hidden>
+  <div class="ll">
+    <div>
+      <div class="seg2" role="group" aria-label="View"><button type="button" id="vBub" aria-pressed="true">Explore the phases</button><button type="button" id="vDr" aria-pressed="false">Name that phase! drill</button></div>
+      <div id="bubV">
+        <div class="phrow" id="phRow" role="group" aria-label="Phase"></div>
+        <div class="fig2" id="exFig"><canvas id="bc" aria-label="One cell in the chosen phase, shown in the chosen style. The clue card describes what to look for."></canvas></div>
+        <div class="ctl"><span style="font-size:15px;color:var(--soft)">Show it as:</span><div class="seg2" id="styRow" role="group" aria-label="Style" style="margin:0"></div></div>
+      </div>
+      <div id="drV" hidden>
+        <div class="card" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span id="drN" style="color:var(--soft);font-size:14px"></span><span id="drS" style="font-weight:700"></span></div>
+          <div class="pips" id="drP"></div>
+          <p class="drq" id="drQ"></p>
+        </div>
+        <div class="fig2" id="drFig"><canvas id="dc" aria-label="A cell to identify"></canvas></div>
+        <div class="drbtns" id="drB"></div>
+        <div id="drH"></div>
+        <div id="drF" aria-live="polite"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="clueCard"></div>
+      <div class="card">
+        <h3>Telling the phases apart</h3>
+        <table class="cmp" id="cmpT"></table>
+      </div>
+      <div class="rule"><b>Read a slide in this order:</b> ① Can you see separate chromosomes? If not, it is interphase. ② Are they scattered, in a line, or pulled apart? ③ Is there one nucleus forming or two? Is the cell pinching or building a plate?</div>
+    </div>
+  </div>
+</main>
+
+<main class="wrap2" id="secK" hidden>
+  <div class="ll">
+    <div>
+      <h2 style="margin-bottom:4px">Break-it lab: what if one part fails?</h2>
+      <p style="margin:0 0 8px;color:var(--soft);font-size:15px">Pick one thing to break, predict what will go wrong, then run the cell. Does it still make two identical cells?</p>
+      <div class="fig2" style="aspect-ratio:1000/520"><canvas id="kc" aria-label="A dividing cell with one part broken. The readout describes the result."></canvas></div>
+      <div class="ctl"><button type="button" id="kRun" class="go" disabled>Run the cell</button><span id="kMsg" style="font-size:15px;color:var(--soft)">Choose something to break.</span></div>
+    </div>
+    <div>
+      <div class="card"><h3>1. Break one thing</h3><div class="kos" id="kos"></div></div>
+      <div class="card"><h3>2. Predict the result</h3><div class="plist" id="kPred"><em style="color:var(--soft);font-size:14px">Choose something to break first.</em></div></div>
+      <div class="card"><h3>3. Readout</h3><div id="kOut" style="font-size:14.5px;color:var(--soft)">Run the cell to see what happened.</div></div>
+      <div class="card"><h3>Missions <small id="kScore"></small></h3><ul class="chk" id="kMis" style="margin:0"></ul></div>
+    </div>
+  </div>
+</main>
+
+<main class="revwrap" id="secR" hidden>
+  <div class="rv">
+    <div class="rvtop"><h2>Check your understanding</h2><span id="rvp"></span></div>
+    <p style="margin:2px 0 0;color:var(--soft);font-size:15px">Tap an answer to see why it is right or wrong. Your first try is what counts on your results card. <button type="button" class="cardBtn" id="rvCard" style="min-height:36px;font-size:14px;margin-left:6px">📋 My results card</button></p>
+    <div class="rvbar"><i id="rvbar"></i></div>
+    <div id="rvq"></div>
+    <div class="rvnav"><button id="rvback" type="button">◀ Back</button><button id="rvnext" type="button">Next ▶</button></div>
+  </div>
+</main>
+
+<main class="revwrap" id="secE" hidden>
+  <div class="ext">
+    <div class="exhead">
+      <div><h2>Extension: mitosis in real data</h2><p>Use the model to explain real data. Each case has its own background, method and results.</p><button type="button" class="cardBtn" style="margin-top:8px" id="exCard">📋 My results card</button></div>
+      <div class="excases" id="exCases"></div>
+    </div>
+    <div class="exgrid">
+      <article class="brief" id="exBrief"></article>
+      <section class="exq" id="exQ" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardTtl">
+  <div class="mbox cbox">
+    <div class="cardfields"><h2 id="cardTtl" class="sr">My results card</h2><label class="nm">Your initials<input id="cardName" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="e.g. JR"></label><label class="pd">Period<input id="cardPer" type="text" inputmode="numeric" maxlength="4"></label><button id="cardClose" type="button" aria-label="Close">✕</button></div>
+    <div id="cardBody"></div>
+  </div>
+</div>
+<div class="modal" id="keyModal" hidden role="dialog" aria-modal="true" aria-labelledby="keyTtl">
+  <div class="mbox">
+    <div class="mhead"><h2 id="keyTtl">Key &amp; tips</h2><button id="keyClose" type="button" aria-label="Close">✕</button></div>
+    <div class="mgrid">
+      <div><h3>Key</h3><div class="key" id="key"></div></div>
+      <div><h3>Think about it</h3><ol class="try" id="try"></ol><p class="note" id="lim"></p>
+        <p class="opt" style="display:block">Swipe left or right on the animation to change step. Tap the current step number to replay it. Keyboard: <kbd>→</kbd> next, <kbd>←</kbd> back, <kbd>Space</kbd> play or pause, <kbd>R</kbd> replay, <kbd>S</kbd> stained-slide view</p></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=q=>q<.5?2*q*q:1-(-2*q+2)**2/2;
+const E=(T,a,b)=>ease(cl((T-a)/(b-a)));
+const Ln=(T,a,b)=>cl((T-a)/(b-a));
+const mix=(a,b,f)=>a+(b-a)*f;
+const sm=t=>t*t*(3-2*t);
+const store={get(k,d){try{const v=localStorage.getItem('mitosis1:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('mitosis1:'+k,JSON.stringify(v));}catch(e){}}};
+/* resolve CSS colors (light/dark aware) */
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const cache={};let fno=0,cacheF=-1;
+function css(n){if(cacheF!==fno){for(const k in cache)delete cache[k];cacheF=fno;}if(!(n in cache)){probe.style.color=`var(${n})`;cache[n]=getComputedStyle(probe).color;}return cache[n];}
+const rgba=(c,a)=>c.startsWith('rgba')?c.replace(/[\d.]+\)$/,a+')'):c.replace('rgb(','rgba(').replace(')',`,${a})`);
+window.__boxes=[];
+/* ---- professional drawing helpers: shaded tubes, base-coloured pairs, protein shapes ---- */
+const pcol=s=>s.match(/[\d.]+/g).map(Number);
+function shade(col,f){const[r,g,b,a]=pcol(col);return `rgba(${Math.round(r*f)},${Math.round(g*f)},${Math.round(b*f)},${a==null?1:a})`;}
+function AUD(c,t,x,y,w,h){if(!window.__audit||!c.__aud||c.globalAlpha<.25)return;const m=c.getTransform(),d=c.__dpr||1;window.__boxes.push({t,x:(m.a*x+m.e)/d,y:(m.d*y+m.f)/d,w:m.a*w/d,h:m.d*h/d,cv:c.__aud});}
+function label(c,s,x,y,al,col,sz,wt,halo){if(!s)return;c.font=`${wt||700} ${sz||15}px "Atkinson Hyperlegible",sans-serif`;const w=c.measureText(s).width,z=sz||15;AUD(c,s,al==='center'?x-w/2:al==='right'?x-w:x,y-z*.8,w,z);
+  c.textAlign=al||'left';c.lineJoin='round';if(halo!==false){c.lineWidth=5;c.strokeStyle=HALO||css('--nuc');c.strokeText(s,x,y);}c.fillStyle=col||css('--ink');c.fillText(s,x,y);}
+function lead(c,x1,y1,x2,y2,col){c.save();c.strokeStyle=col||css('--soft');c.lineWidth=1.4;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.fillStyle=col||css('--soft');c.beginPath();c.arc(x2,y2,2.6,0,7);c.fill();c.restore();}
+function arrowLine(c,a,b,col,lw,head){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw||2;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+  if(head!==false){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hs=7+lw;c.beginPath();c.moveTo(b[0]+ux*2,b[1]+uy*2);c.lineTo(b[0]-ux*hs-uy*hs*.6,b[1]-uy*hs+ux*hs*.6);c.lineTo(b[0]-ux*hs+uy*hs*.6,b[1]-uy*hs-ux*hs*.6);c.fill();}c.restore();}
+function banner(c,txt,x,y,bg,fg,sz){c.font=`800 ${sz||15}px Archivo,sans-serif`;const w=c.measureText(txt).width+22;AUD(c,'#'+txt,x-w/2,y-17,w,28);c.save();c.fillStyle=bg;c.shadowColor='rgba(20,30,50,.22)';c.shadowBlur=7;c.shadowOffsetY=2;c.beginPath();c.roundRect(x-w/2,y-17,w,28,9);c.fill();c.restore();c.fillStyle=fg;c.textAlign='center';c.fillText(txt,x,y+2);}
+function blob(c,x,y,rx,ry,sd,fill,a){if(a<=0)return;c.save();c.globalAlpha*=a;c.beginPath();const n=40;
+  for(let j=0;j<=n;j++){const t=j/n*Math.PI*2,r=1+0.06*Math.sin(t*3+sd)+0.04*Math.sin(t*7+sd*2);const px=x+Math.cos(t)*rx*r,py=y+Math.sin(t)*ry*r;j?c.lineTo(px,py):c.moveTo(px,py);}
+  c.closePath();c.save();c.shadowColor='rgba(20,30,50,.28)';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=fill;c.fill();c.restore();
+  c.save();c.clip();const g=c.createRadialGradient(x-rx*.38,y-ry*.48,0,x-rx*.1,y-ry*.15,Math.max(rx,ry)*1.3);g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=g;c.fillRect(x-rx*1.5,y-ry*1.5,rx*3,ry*3);c.restore();
+  c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1.2;c.stroke();c.restore();}
+/* canvas sizing with a fixed virtual space */
+function makeView(cv,VW,VH,audName,rd){const c=cv.getContext('2d');c.__aud=audName;const v={cv,c,VW,VH,W:0,H:0,s:1,ox:0,oy:0,dpr:1};
+  v.size=()=>{v.dpr=Math.min(2,window.devicePixelRatio||1);v.W=cv.clientWidth;v.H=cv.clientHeight;cv.width=Math.max(1,v.W*v.dpr);cv.height=Math.max(1,v.H*v.dpr);v.s=Math.min(v.W/VW,v.H/VH);v.ox=(v.W-VW*v.s)/2;v.oy=(v.H-VH*v.s)/2;c.__dpr=v.dpr;};
+  v.begin=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(v.dpr*v.s,0,0,v.dpr*v.s,v.dpr*v.ox,v.dpr*v.oy);};
+  v.toV=(ex,ey)=>{const r=cv.getBoundingClientRect();return[(ex-r.left-v.ox)/v.s,(ey-r.top-v.oy)/v.s];};
+  new ResizeObserver(()=>{v.size();v.dirty=true;if(rd)try{rd();}catch(e){}}).observe(cv);v.size();return v;}
+
+
+/* ================= MITOSIS RENDERER ================= */
+/* one continuous model: T runs 0 (interphase) .. 9 (two daughter cells). Cell drawn centred on (0,0). */
+let HALO=null;
+const CX=500,CY=262;
+const R2=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+const CH=[
+ {c:'#2f6fd1',L:58,f:.40,y:-100,p0:[-40,-38],a0:.55,nm:'blue'},
+ {c:'#d6457f',L:40,f:.42,y:-36,p0:[42,-32],a0:-.8,nm:'pink'},
+ {c:'#16927e',L:58,f:.40,y:30,p0:[-30,44],a0:-1.15,nm:'teal'},
+ {c:'#d9801a',L:40,f:.42,y:96,p0:[44,40],a0:1.05,nm:'orange'}];
+const NP=36;
+/* squiggles: loose chromatin threads */
+function squig(seed,cx,cy,R,len){const r=rng(seed),pts=[];let x=cx,y=cy,a=r()*6.28;for(let i=0;i<NP;i++){pts.push([x,y]);a+=(r()-.5)*1.9;let nx=x+Math.cos(a)*len,ny=y+Math.sin(a)*len;if(Math.hypot(nx,ny)>R){a+=Math.PI*.8;nx=x+Math.cos(a)*len;ny=y+Math.sin(a)*len;}if(Math.hypot(nx,ny)>R){nx=x*.9;ny=y*.9;}x=nx;y=ny;}return pts;}
+function smooth(p,n){for(let r=0;r<n;r++){p=p.map((q,i)=>{const a=p[Math.max(0,i-2)],b=p[Math.max(0,i-1)],c=p[Math.min(p.length-1,i+1)],d=p[Math.min(p.length-1,i+2)];return[(a[0]+b[0]+q[0]+c[0]+d[0])/5,(a[1]+b[1]+q[1]+c[1]+d[1])/5];});}return p;}
+CH.forEach((h,j)=>{h.sq=squig(11+j*7,h.p0[0]*.8,h.p0[1]*.8,86,9.5);h.dq=[-1,1].map(s=>smooth(squig(91+j*13+(s>0?5:0),[-22,20,-16,18][j]*.8,[-20,-16,22,20][j]*.8,47,6.2),4));h.sq=smooth(h.sq,2);});
+/* rod for one chromatid: centromere C, axis angle phi, side s (which pole it faces), bend b */
+function rod(C,phi,s,b,la,lb){const pts=[];const d1=R2(-s*Math.sin(b),-Math.cos(b),phi),d2=R2(-s*Math.sin(b),Math.cos(b),phi);const h=NP/2;
+  for(let i=0;i<NP;i++){if(i<h){const u=1-i/(h-1);const curl=Math.sin(u*Math.PI)*.0;pts.push([C[0]+d1[0]*la*u,C[1]+d1[1]*la*u]);}else{const u=(i-h)/(h-1);pts.push([C[0]+d2[0]*lb*u,C[1]+d2[1]*lb*u]);}}
+  return pts;}
+function normA(a){while(a>Math.PI/2)a-=Math.PI;while(a<-Math.PI/2)a+=Math.PI;return a;}
+/* ---------- state of the model at time T ---------- */
+function stateAt(T,ko){ko=ko||{};const st={T,ko};
+  const nb=ko.env?0:1;// nuclear envelope allowed to break?
+  const spOK=!ko.spindle;
+  /* how far mitosis actually gets */
+  let Tm=T;
+  const stuck=ko.spindle||ko.env;// never passes the checkpoint
+  if(stuck&&T>4.9)Tm=4.9+(T-4.9)*0;// frozen in a metaphase-like arrest
+  st.stuck=stuck&&T>4.6;
+  const sAp=E(Tm,1.15,1.95);
+  const ext=45*E(Tm,5.1,5.85)+14*E(Tm,6.0,6.5)+(ko.cyto?0:20*E(Tm,7.6,8.3));
+  const pa=[-104,-180].map(()=>0);
+  const aL=(-104+(-180+104)*sAp)*Math.PI/180,aR=(-76+(76)*sAp)*Math.PI/180,rr=mix(140,215,sAp);
+  st.poles=[[rr*Math.cos(aL)-ext,rr*Math.sin(aL)],[rr*Math.cos(aR)+ext,rr*Math.sin(aR)]];
+  st.aster=ko.spindle?0:E(Tm,1.15,1.7);st.asterA=ko.spindle?0:E(Tm,1.12,1.45)*(1-E(Tm,6.25,6.75));
+  st.sp=spOK?E(Tm,1.4,1.95)*(1-E(Tm,6.05,6.6)):0;
+  st.env=nb?E(Tm,2.04,2.3):0;st.envA=nb?1-E(Tm,2.3,2.55):1;
+  st.envD=ko.env||ko.spindle?0:E(Tm,6.2,6.65);
+  st.nucl=1-E(Tm,1.1,1.5);st.nuclD=E(Tm,6.6,6.95)*(st.envD>0?1:0);
+  /* cell outline */
+  const el=E(Tm,5.1,5.9);st.rx=mix(250,345,el);st.ry=mix(180,165,el);
+  const cyOK=!ko.cyto;
+  st.p=cyOK?.32*E(Tm,6.35,6.95)+.68*E(Tm,7.05,7.75):0;
+  st.gap=cyOK?38*E(Tm,7.76,8.3):0;st.round=cyOK?E(Tm,7.73,7.88):0;
+  if(ko.cyto){st.round2=E(Tm,7.6,8.4);}
+  /* chromatids */
+  const kUp=E(Tm,1.05,1.75),kDn=.88*E(Tm,6.15,6.8);
+  st.k=Tm<5?kUp:1-kDn;
+  st.ct=[];st.fib=[];
+  const att=j=>spOK&&nb?Ln(Tm,3.3+.05*j,3.52+.05*j):0;
+  CH.forEach((h,j)=>{const la=h.L*h.f,lb=h.L*(1-h.f);const at=att(j);
+    let mv=(spOK&&nb)?E(Tm,3.03,3.3):0,mvx=(spOK&&nb)?E(Tm,3.64,3.95):0;
+    /* break-it: drift without spindle */
+    const sacBad=ko.sac&&j===3,stick=ko.stuck&&j===2;
+    let atR=sacBad?0:at;// orange never gets its right-pole fibre
+    
+    if(sacBad)mvx=mvx*.55;const px=mix(h.p0[0],0,mvx),py=mix(h.p0[1],h.y,mv);
+    let phi=mix(normA(h.a0),0,mv);
+    if(ko.spindle||ko.env){/* drift slowly, no order */const dr=E(Tm,2.4,4.6);const r=rng(5+j);const dx=[-30,26,-22,30][j],dy=[-26,-24,30,26][j];
+      if(ko.spindle){st.loose=1;}
+      phi=normA(h.a0)+.3*dr*(j%2?1:-1);
+      CH[j]._p=[h.p0[0]+dx*dr*(ko.env?.3:1),h.p0[1]+dy*dr*(ko.env?.3:1)];}
+    const P=(ko.spindle||ko.env)?CH[j]._p:[px,py];
+    const w=5.2*st.k;
+    const dA=E(Tm,5.05+.04*j,5.8+.04*j),dT=E(Tm,6.0,6.35);
+    const bend=.95*cl(dA*2.5)*(1-.5*dT);
+    [-1,1].forEach(s=>{let C,b=0,ph=phi,side=s,dest=s;
+      if(stick||sacBad)dest=-1;// both chromatids end up at the left pole
+      if(Tm<5.02||(ko.spindle||ko.env)){const o=R2(s*w,0,phi);C=[P[0]+o[0],P[1]+o[1]];}
+      else{/* anaphase onward */const tx=dest*205,ty=h.y*.72;
+        if(stick){const o=R2(s*w,0,0);C=[mix(o[0],tx+40+s*w,dA),mix(h.y,ty,dA)];b=0;side=s;}
+        else if(sacBad){const base=s<0?-w:w;C=[mix(base,tx+(s<0?0:16),dA),mix(P[1],ty+(s<0?-14:14),dA)];b=bend;side=-1;}
+        else{C=[mix(s*w,tx,dA),mix(h.y,ty,dA)];b=bend;}
+        const nx=dest*185+dest*[4,-6,6,-4][j],ny=h.y*.44+(stick?(s*9):0)+(sacBad?(s*10):0);
+        C=[mix(C[0],nx+(stick?s*7:0),dT),mix(C[1],ny,dT)];ph=0;}
+      if(dest*s<0&&!(stick))side=dest;
+      const sh=Tm>=5.02&&!ko.spindle&&!ko.env?1-.55*E(Tm,6.0,6.35):1;const rp=rod(C,ph,side,b,la*sh,lb*sh);
+      /* blend with chromatin */
+      let sq;if(Tm<5.02||ko.spindle||ko.env)sq=h.sq.map(p=>[p[0]+s*.8,p[1]]);else{const di=(stick||sacBad)?(s<0?0:1):(s<0?0:1);sq=h.dq[di].map(p=>[p[0]+dest*185+(stick||sacBad?s*14:0),p[1]]);}
+      const kk=st.k;const base=rp.map((p,i)=>[mix(sq[i][0],p[0],kk),mix(sq[i][1],p[1],kk)]);const A=(Tm<5.02||ko.spindle||ko.env?6:3)*Math.pow(1-kk,1.3);
+      const pts=base.map((p,i)=>{const a=base[Math.max(0,i-1)],b=base[Math.min(base.length-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const L=Math.hypot(tx,ty)||1;const w=A*Math.sin(i*1.9+j);return[p[0]-ty/L*w,p[1]+tx/L*w];});
+      st.ct.push({j,s,dest,pts,C,col:h.c,w:mix(2.3,9.4,kk),side});
+      /* kinetochore fibre: from the pole this chromatid faces */
+      const pole=st.poles[(Tm>=5.02&&(stick||sacBad))?0:(side<0?0:1)];let f=s<0?at:atR;if(stick&&s>0)f=at;if(Tm>=5.02&&!ko.spindle&&!ko.env){f=1;}
+      if(sacBad&&s>0&&Tm<5.02)f=0;
+      if(f>0&&st.sp>0){const tgt=C;st.fib.push({a:pole,b:[mix(pole[0],tgt[0],f),mix(pole[1],tgt[1],f)],al:st.sp*(Tm>=5.02?(1-E(Tm,5.9,6.3)):1)});}
+    });});
+  if(ko.env&&Tm>3.28){const f=Ln(Tm,3.3,3.6);CH.forEach((h,j)=>{const P=CH[j]._p||h.p0;[0,1].forEach(k=>{const pole=st.poles[k];const dx=P[0]-pole[0],dy=P[1]-pole[1],L=Math.hypot(dx,dy);let t=0;for(let u=0;u<L;u+=2){if(Math.hypot(pole[0]+dx*u/L,pole[1]+dy*u/L)<116){t=u;break;}}const e=t*f;st.fib.push({a:pole,b:[pole[0]+dx*e/L,pole[1]+dy*e/L],al:st.sp});});});}
+  /* daughter side shift */
+  st.sx=x=>x+(x<0?-st.gap:st.gap);
+  return st;}
+/* ---------- drawing ---------- */
+function rays(c,P,n,L){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.11,b=.18*Math.sin(i*2.3);const ex=P[0]+Math.cos(a)*L,ey=P[1]+Math.sin(a)*L,mx=P[0]+Math.cos(a+b)*L*.5,my=P[1]+Math.sin(a+b)*L*.5;c.beginPath();c.moveTo(P[0],P[1]);c.quadraticCurveTo(mx,my,ex,ey);c.stroke();}}
+function stylePal(style){if(style==='fluor')return{bg:'#04060b',cyto:'rgba(40,52,70,.14)',mem:'rgba(150,170,200,.3)',dna:'#6f9bff',mt:'#45e07a',env:null,org:null,cent:'#c8ffd8'};
+  if(style==='root')return{bg:'#f6ecf1',cyto:'#f2dbe7',mem:'#b0839d',dna:'#4a1d5e',mt:null,env:'#8d5a9e',org:null,cent:null,wall:'#c79bb5'};
+  return{bg:null,cyto:css('--cyto'),mem:css('--mem'),dna:null,mt:css('--mt'),env:css('--env'),org:'#e8a07a',cent:'#c2552c'};}
+const g=x=>Math.exp(-((x/72)**2));
+function cellPath(c,st,kind){/* returns nothing; builds path(s) for the outline */
+  if(kind==='plant'){c.beginPath();c.rect(-282,-168,564,336);return;}
+  const n=90;c.beginPath();
+  if(st.p<.999&&!st.round2){for(let i=0;i<=n;i++){const t=i/n*Math.PI*2;const x=st.rx*Math.cos(t);const y=st.ry*Math.sin(t)*(1-st.p*g(x));i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();return;}
+  if(st.round2){/* failed cytokinesis: one cell rounds up */const r=st.round2;for(let i=0;i<=n;i++){const t=i/n*Math.PI*2;const x=mix(st.rx,322,r)*Math.cos(t),y=mix(st.ry,196,r)*Math.sin(t);i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();return;}
+  [-1,1].forEach(sd=>{for(let i=0;i<=n;i++){const t=-Math.PI/2+i/n*Math.PI;const xp=st.rx*Math.cos(t),yp=st.ry*Math.sin(t)*(1-st.p*g(xp));
+      const xe=172.5+172.5*Math.cos(2*t),ye=160*Math.sin(2*t);let x=mix(xp,xe,st.round),y=mix(yp,ye,st.round);x=sd*x+sd*st.gap;i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();});}
+const ORG=[[-.5,.66],[-.26,.78],[.26,.78],[.5,.66],[-.8,.36],[.8,.36]];
+function orgPos(st,u,v,kind){if(kind==='plant')return[u*250,v*150];let x=u*st.rx;let y=v*st.ry*(1-st.p*g(x));if(st.round2){x=u*mix(st.rx,322,st.round2);y=v*mix(st.ry,196,st.round2);}
+  if(st.round>0){const ue=2*Math.abs(u)-1;x=mix(x,Math.sign(u)*(172.5+ue*172.5*.85),st.round);y=mix(y,v*160*.85,st.round);}
+  return[x+(st.p>.999?Math.sign(u)*st.gap:0),y];}
+function mito(c,x,y,a,al){c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate(a);c.fillStyle='#f2b38f';c.strokeStyle='#b8623c';c.lineWidth=1.4;c.beginPath();c.ellipse(0,0,13,6.5,0,0,7);c.fill();c.stroke();c.strokeStyle='rgba(184,98,60,.7)';c.lineWidth=1.1;c.beginPath();c.moveTo(-8,0);for(let k=0;k<5;k++)c.lineTo(-6+k*3.4,k%2?-3.6:3.6);c.stroke();c.restore();}
+function strokePts(c,pts,col,w,glow){c.save();c.lineCap='round';c.lineJoin='round';if(glow){c.shadowColor=col;c.shadowBlur=glow;}c.strokeStyle=col;c.lineWidth=w;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore();}
+function chromatid(c,ct,style,k){const pal=stylePal(style);
+  if(style==='fluor'){strokePts(c,ct.pts,'#3f6fe0',ct.w+3,14);strokePts(c,ct.pts,'#8fb2ff',ct.w*.8,0);return;}
+  if(style==='root'){strokePts(c,ct.pts,'#3a1449',ct.w+1.2,0);strokePts(c,ct.pts,'#5c2a72',ct.w*.6,0);return;}
+  /* drawing: shaded tube with darker outline */
+  const col=ct.col;strokePts(c,ct.pts,shade0(col,.62),ct.w+2.4,0);strokePts(c,ct.pts,col,ct.w,0);
+  if(k>.5){c.save();c.globalAlpha*=(k-.5)*1.6*.55;strokePts(c,ct.pts.map(p=>[p[0]-ct.w*.18,p[1]-ct.w*.18]),'#ffffff',ct.w*.32,0);c.restore();}}
+function shade0(hex,f){const n=parseInt(hex.slice(1),16);return`rgb(${Math.round((n>>16)*f)},${Math.round((n>>8&255)*f)},${Math.round((n&255)*f)})`;}
+function drawCentromeres(c,st,style){if(st.k<.6)return;c.save();c.globalAlpha*=cl((st.k-.6)/.3);
+  st.ct.forEach(ct=>{if(ct.s>0&&st.T<5.02)return;const C=ct.s<0&&st.T<5.02?[ (ct.C[0]+st.ct.find(o=>o.j===ct.j&&o.s>0).C[0])/2,ct.C[1]]:ct.C;
+    c.fillStyle=style==='fluor'?'#e8f0ff':style==='root'?'#2a0d36':'#26303f';c.beginPath();c.arc(C[0],C[1],style==='fluor'?3.2:3.6,0,7);c.fill();});c.restore();}
+function envelope(c,cx,cy,R,frac,gapAmt,al,col,style){if(al<=0||!col)return;c.save();c.globalAlpha*=al;c.strokeStyle=col;
+  const n=14;for(let i=0;i<n;i++){const a0=i/n*Math.PI*2,span=Math.PI*2/n;const cov=frac*(1-.62*gapAmt);if(cov<=.02)continue;const a=a0+span*(1-cov)/2,b=a+span*cov;const rr=R+gapAmt*(12+4*((i%3)-1));
+    c.lineWidth=style==='root'?2.4:3.2;c.beginPath();c.arc(cx,cy,rr,a,b);c.stroke();if(style!=='root'&&b-a>.08){c.lineWidth=1.6;c.globalAlpha*=.8;c.beginPath();c.arc(cx,cy,rr-6,a+.02,b-.02);c.stroke();c.globalAlpha/=.8;}}
+  c.restore();}
+function nucleusFill(c,cx,cy,R,al,style){if(al<=0)return;c.save();c.globalAlpha*=al;
+  if(style==='fluor'){const gr=c.createRadialGradient(cx,cy,R*.1,cx,cy,R);gr.addColorStop(0,'rgba(90,130,255,.55)');gr.addColorStop(.8,'rgba(70,110,240,.35)');gr.addColorStop(1,'rgba(60,90,220,0)');c.fillStyle=gr;c.beginPath();c.arc(cx,cy,R,0,7);c.fill();}
+  else if(style==='root'){c.fillStyle='#caa2d3';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();const r=rng(7);c.fillStyle='rgba(74,29,94,.35)';for(let i=0;i<70;i++){const a=r()*6.28,d=Math.sqrt(r())*R*.92;c.beginPath();c.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,1.6+r()*1.6,0,7);c.fill();}}
+  else{c.fillStyle=css('--nucf');c.beginPath();c.arc(cx,cy,R,0,7);c.fill();}
+  c.restore();}
+function nucleolus(c,cx,cy,r,al,style){if(al<=0)return;c.save();c.globalAlpha*=al;c.fillStyle=style==='root'?'#4a1d5e':style==='fluor'?'rgba(10,14,30,.7)':'#8a7fb8';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.restore();}
+function aster(c,P,len,al,col,glow,n){if(al<=0||!col)return;c.save();c.globalAlpha*=al;c.strokeStyle=col;c.lineWidth=1.4;if(glow){c.shadowColor=col;c.shadowBlur=glow;}n=n||14;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.13;const L=len*(.7+.3*((i*37)%7)/7);c.beginPath();c.moveTo(P[0]+Math.cos(a)*6,P[1]+Math.sin(a)*6);c.lineTo(P[0]+Math.cos(a)*L,P[1]+Math.sin(a)*L);c.stroke();}c.restore();}
+function centrosome(c,P,col,al){if(!col||al<=0)return;c.save();c.globalAlpha*=al;c.fillStyle=col;c.translate(P[0],P[1]);c.fillRect(-7,-2.5,9,5);c.rotate(Math.PI/2);c.fillRect(-1,-2.5,9,5);c.restore();}
+/* main painter */
+function drawCell(c,T,style,o){o=o||{};const st=o.st||stateAt(T,o.ko);const pal=stylePal(style);const kind=o.kind||(style==='root'?'plant':'animal');if(kind==='plant')st.gap=0;const sx=st.sx;
+  /* cytoplasm + membrane */
+  c.save();
+  if(kind==='plant'){c.fillStyle=style==='root'?pal.cyto:css('--cyto');c.strokeStyle=style==='root'?pal.wall:css('--wall');c.lineWidth=style==='root'?9:12;c.beginPath();c.roundRect(-282,-168,564,336,10);c.fill();c.stroke();
+    c.strokeStyle=style==='root'?pal.mem:css('--mem');c.lineWidth=2;c.beginPath();c.roundRect(-274,-160,548,320,7);c.stroke();}
+  else{cellPath(c,st,kind);c.fillStyle=pal.cyto;c.fill();c.strokeStyle=pal.mem;c.lineWidth=style==='fluor'?1.5:3.2;c.stroke();}
+  c.restore();
+  if(pal.org&&kind==='animal')ORG.forEach(([u,v],i)=>{const[x,y]=orgPos(st,u,v,kind);mito(c,x,y,i*1.3,1);});
+  /* interphase nucleus */
+  const nAl=1-st.env;nucleusFill(c,0,0,104,style==='art'?(1-E(st.T,2.04,2.3)):style==='fluor'?(1-st.k)*.9*(st.T<5?1:0):(1-st.k*.9)*(st.envA),style);
+  if(style!=='fluor')envelope(c,0,0,104,1,st.env,st.envA,style==='root'?pal.env:pal.env,style);
+  nucleolus(c,22,-14,14,st.nucl,style);
+  /* daughter nuclei */
+  if(st.envD>0)[-1,1].forEach(s=>{const x=sx(s*185);nucleusFill(c,x,0,61,st.envD*(style==='fluor'?.6:1),style);if(style!=='fluor')envelope(c,x,0,61,.3+.7*st.envD,0,Math.min(1,st.envD*2.5),pal.env,style);nucleolus(c,x+14,-10,9,st.nuclD,style);});
+  /* interphase microtubule network (fluor) */
+  /* spindle: kept inside the cell */
+  c.save();if(kind==='animal'){cellPath(c,st,kind);c.clip();}
+  const mt=pal.mt;const gl=style==='fluor'?8:0;
+  if(mt&&st.sp>0){c.save();c.globalAlpha*=st.sp*(style==='fluor'?.9:.85);c.strokeStyle=mt;c.lineWidth=style==='fluor'?1.6:1.5;if(gl){c.shadowColor=mt;c.shadowBlur=gl;}
+    const[L,Rr]=st.poles.map(p=>[sx(p[0]),p[1]]);const pol=st.ko.env?0:E(st.T,2.3,2.6),polA=st.ko.env?0:E(st.T,2.42,2.75);
+    c.restore();
+    st.fib.forEach(f=>{c.save();c.globalAlpha*=f.al*(style==='fluor'?1:.95);c.strokeStyle=mt;c.lineWidth=style==='fluor'?2.2:2.2;if(gl){c.shadowColor=mt;c.shadowBlur=gl;}c.beginPath();c.moveTo(sx(f.a[0]),f.a[1]);c.lineTo(f.b[0],f.b[1]);c.stroke();c.restore();});}
+  if(kind==='animal'){st.poles.forEach(P=>{const Q=[sx(P[0]),P[1]];aster(c,Q,mix(14,46,st.aster),(style==='fluor'?.95:.9)*st.asterA,mt,gl,style==='fluor'?20:14);centrosome(c,Q,style==='fluor'?pal.cent:pal.cent,1);});
+    if(st.T<1.25&&style!=='fluor'){/* the two centrosomes sit together at first: drawn by the loop */}}
+  c.restore();
+  /* chromosomes */
+  if(st.gap>0)st.ct.forEach(ct=>{ct.pts=ct.pts.map(p=>[sx(p[0]),p[1]]);ct.C=[sx(ct.C[0]),ct.C[1]];});
+  st.ct.forEach(ct=>chromatid(c,ct,style,st.k));
+  drawCentromeres(c,st,style);
+  /* plant cell plate */
+  if(kind==='plant'){const cp=E(st.T,6.35,7.7);if(cp>0){c.save();const h=164*cp;
+      if(cp<.999){c.fillStyle=style==='root'?'#8d5a9e':css('--wall');for(let y=-h;y<=h;y+=11){c.beginPath();c.arc(((y/11|0)%2)*2-1,y,3.4,0,7);c.fill();}}
+      c.globalAlpha*=E(st.T,7.2,7.9);c.strokeStyle=style==='root'?'#8d5a9e':css('--wall');c.lineWidth=8;c.beginPath();c.moveTo(0,-h);c.lineTo(0,h);c.stroke();c.restore();}}
+  /* contractile ring */
+  if(kind==='animal'&&style==='art'&&st.p>.04&&st.p<.999&&!st.round2){const yy=st.ry*(1-st.p*g(0));c.save();c.fillStyle='#a3362b';[-1,1].forEach(s=>{c.beginPath();c.ellipse(0,s*yy,7,4.2,0,0,7);c.fill();});c.restore();}
+  return st;}
+
+/* ================= STEP-BY-STEP ================= */
+let STAIN=store.get('stain',false);
+let DARK=false;const INK=()=>DARK?'#eef3ff':css('--ink'),SOFT=()=>DARK?'#a9b8d4':css('--soft');
+const GROUPS=[{n:'Interphase',c:'#8a94a6',s:[0]},{n:'Prophase',c:'#c0392b',s:[1,2]},{n:'Metaphase',c:'#e67e22',s:[3,4]},{n:'Anaphase',c:'#d4ac0d',s:[5]},{n:'Telophase',c:'#5a9e3a',s:[6]},{n:'Cytokinesis',c:'#2e6fd8',s:[7,8]},{n:'Big picture',c:'#13b394',s:[9,10]}];
+const STEPS=[
+ {t:'Ready to divide (end of interphase)',d:8,s:'This cell has finished G2 and is about to divide. Its DNA was already copied in S phase, so every chromosome is now two identical sister chromatids. In interphase that DNA is loose chromatin, too thin to see as separate chromosomes. Two centrosomes sit beside the nucleus.',l:'Identical-cells check: every chromosome already has two identical copies. Mitosis only has to hand one copy of each to each new cell. 🔗 4.2 S phase: DNA replication made the two sister chromatids, joined at the centromere.',m:'End of interphase (G2), just before M phase.'},
+ {t:'Prophase: chromosomes condense',d:10,s:'Chromatin coils up tightly, so each chromosome becomes short and thick and visible under a microscope. You can now see its two sister chromatids joined at the centromere. The centrosomes move toward opposite ends of the cell, and the mitotic spindle (spindle fibers) starts to form between them.',l:'Identical-cells check: compact chromosomes can be moved without tangling or breaking, so no DNA gets lost on the way. 🔗 Unit 2: spindle fibers are microtubules, the same protein tubes in the cytoskeleton.',m:'Prophase: the first phase of mitosis.'},
+ {t:'Late prophase: the nuclear envelope breaks down',d:10,s:'The nuclear envelope breaks into pieces (your checklist: “nucleus dissolves”). The chromosomes now sit loose in the cell, and nothing blocks the spindle fibers growing from the two poles.',l:'Identical-cells check: with the envelope gone, the spindle can reach every chromosome. Some books call this stage prometaphase; here it is the end of prophase.',m:'Late prophase: the nucleus opens up.'},
+ {t:'Metaphase: fibers attach and chromosomes line up',d:9,s:'Spindle fibers from each pole reach in and attach at each centromere: one sister chromatid to fibers from one pole, its sister to fibers from the other pole. Tugged from both sides, the chromosomes line up across the middle of the cell, on the equatorial plate (also called the metaphase plate).',l:'Identical-cells check: one sister faces each pole, and all chromosomes sit in one line, so every one can be split at the same time, in the same way.',m:'Metaphase: attached and lined up.'},
+ {t:'The spindle assembly checkpoint',d:9,s:'Before anything is pulled apart, the cell checks: is every chromosome attached to spindle fibers from both poles and lined up correctly? This is the spindle assembly checkpoint (SAC). If even one chromosome is not attached, the cell waits in metaphase. Only when all of them pass does anaphase begin.',l:'Identical-cells check: the checkpoint stops a cell from splitting its chromosomes before every one is ready, which could leave one cell with an extra copy and the other with none.',m:'Still metaphase: the final check before splitting.'},
+ {t:'Anaphase: sister chromatids separate',d:9,s:'All at once, the sister chromatids of every chromosome separate at the centromere. Each one is now its own chromosome. The spindle fibers attached to them shorten and pull them to opposite poles, centromere first, with the arms trailing behind. The cell also stretches longer.',l:'Identical-cells check: each pole now has one copy of every chromosome: two matching sets. 🔗 Unit 3: pulling chromosomes and building the spindle use energy from ATP.',m:'Anaphase: copies pulled apart.'},
+ {t:'Telophase: two nuclei form',d:10,s:'At each pole, a new nuclear envelope forms around each set of chromosomes, and the chromosomes decondense back into loose chromatin. The spindle breaks down. Meanwhile the cell membrane starts pinching in at the middle.',l:'Identical-cells check: two nuclei, each with one full set. Telophase is like prophase in reverse: envelopes form instead of breaking down, and chromosomes uncoil instead of coiling.',m:'Telophase: the last phase of mitosis.'},
+ {t:'Cytokinesis: the cytoplasm divides',d:8,s:'Mitosis divided the nucleus. Cytokinesis divides the rest of the cell. In an animal cell, a contractile ring of protein fibers just inside the membrane tightens around the middle, pinching the cell in (a cleavage furrow) until it splits into two cells, each with its own plasma membrane.',l:'Identical-cells check: each new cell gets one nucleus plus about half of the cytoplasm and organelles.',m:'Cytokinesis: splitting the cytoplasm.'},
+ {t:'Result: two identical daughter cells',d:11,s:'Mitosis plus cytokinesis gives two daughter cells with identical sets of chromosomes. Each cell has one copy of every chromosome, the same set the parent cell had, so both new cells carry the same instructions as the parent. Each chromosome is now a single chromatid. Both cells enter G1, grow, and copy their DNA again in S phase if they are going to divide.',l:'Identical-cells check: match the colors. Cell 1, cell 2 and the parent cell all have the same four chromosomes. 🔗 Back to the cell cycle: both cells start in G1.',m:'The result: two identical G1 cells.'},
+
+ {t:'Plant cells: a cell plate',d:10,s:'Plant cells go through the same phases of mitosis, but a stiff cell wall cannot pinch in. Instead, vesicles gather across the middle and fuse into a cell plate, which grows outward until it joins the side walls. The cell plate becomes a new cell wall between the two daughter cells. Animal cells have no cell wall, so they pinch in instead.',l:'Same mitosis, different cytokinesis: animal cells pinch in, and plant cells build a new wall. 🔗 Unit 2: the new wall is made mostly of cellulose.',m:'Cytokinesis in a plant cell.'},
+ {t:'Big picture: binary fission vs. mitosis',d:16,s:'Prokaryotes (bacteria) divide by binary fission. 1) Their single circular chromosome, attached to the cell membrane, is copied: two replication forks move around the circle in opposite directions. 2) The cell grows longer, moving the two copies apart. 3) New cell wall and membrane grow inward across the middle. 4) The cell splits into two identical daughter cells. There is no nucleus, no spindle and no set of phases.',l:'Same goal as mitosis: copy the DNA, then give one copy to each of two identical cells. 🔗 4.2: the replication forks copy DNA by base pairing, just like in S phase. 🔗 Unit 2: prokaryotes have no nucleus.',m:'Comparing how cells divide.'}];
+STEPS.forEach(S=>{const i=S.l.indexOf('🔗');if(i>=0){S.u=S.l.slice(i).split('🔗').map(t=>t.trim()).filter(Boolean);S.l=S.l.slice(0,i).trim();}});
+const PRED={3:{q:'Spindle fibers from both poles are about to attach to every chromosome. Where will the chromosomes end up?',o:['Pulled close to the nearer pole','In one line across the middle','Spread out around the cell edge'],a:1,why:'Fibers from both sides tug against each other, so each chromosome settles halfway between the poles: the equatorial plate.'},
+ 5:{q:'Every chromosome has passed the checkpoint. What will split apart first?',o:['The two sister chromatids of each chromosome','The two strands of each DNA molecule','The nucleus, which pinches in two'],a:0,why:'The sisters let go of each other at the centromere, and the spindle pulls one to each pole.'},
+ 7:{q:'An animal cell has no cell wall. How will its cytoplasm be divided?',o:['A new wall will grow across the middle','The membrane will pinch in until the cell splits','The nucleus will push the two halves apart'],a:1,why:'A contractile ring tightens around the middle like a drawstring, pinching the cell in two.'},
+ 2:{q:'Spindle fibers will need to reach the chromosomes. What is in the way right now?',o:['The nuclear envelope','The cell membrane','The centrosomes'],a:0,why:'The chromosomes are inside the nucleus. The envelope breaks down so the fibers can reach them in metaphase.'}};
+const CHK=[['Chromosomes condense',1.7,1],['Spindle forms',1.9,1],['Envelope breaks down',2.6,1],['Fibers attach',3.62,3],['Line up in the middle',3.95,3],['Checkpoint passed',4.85,3],['Chromatids separate',5.3,5],['Pulled to the poles',5.9,5],['Envelopes re-form',6.65,6],['Chromosomes decondense',6.9,6],['Cytoplasm divides',7.9,7],['Two identical cells',8.55,8]];
+const view=makeView($('cv'),1000,520,'main');
+let cur=0,q=0,playing=false,doneSteps=new Set(store.get('done',[]));
+const stepsEl=$('steps');
+GROUPS.forEach(g=>{const d=document.createElement('div');d.className='grp';d.innerHTML=`<small>${g.n}</small><div></div>`;g.s.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='st';b.style.setProperty('--pc',g.c);b.innerHTML=`${i}<i></i>`;b.setAttribute('aria-label',`Step ${i}: ${STEPS[i].t}`);b.onclick=()=>{go(i,true);};d.lastChild.appendChild(b);STEPS[i].btn=b;STEPS[i].g=g;});stepsEl.appendChild(d);});
+const grpOf=st=>GROUPS.find(g=>g.s.includes(st));
+$('enzL').innerHTML=CHK.map(([n,t,s])=>`<li><span class="box">✓</span><span><i class="dot" style="background:${grpOf(s).c}"></i><b>${n}</b></span></li>`).join('');
+/* ---------- labels drawn over the scene ---------- */
+const lab=(t,x,y,al,sz,col,wt)=>label(c0(),t,x,y,al||'center',col||INK(),sz||15,wt);
+let _c=null;const c0=()=>_c;
+function L(t,tx,ty,px,py,al){const c=c0();lead(c,tx+(al==='left'?-4:al==='right'?4:0),ty+(py>ty?6:-16),px,py,SOFT());lab(t,tx,ty,al);}
+const W=(x,y)=>[CX+x,CY+y];
+function stepLabels(c,st,i,q){_c=c;const ink=INK(),soft=SOFT();const a=(p,f)=>{c.save();c.globalAlpha*=E(q,p,p+.06);f();c.restore();};const P=st.poles.map(p=>W(st.sx(p[0]),p[1]));
+  if(i===0){a(.02,()=>banner(c,'Interphase (G2): the DNA was already copied in S phase',500,30,css('--btn'),css('--btnink'),15));
+    a(.15,()=>L(DARK?'Nucleus (DNA stains blue)':'Nucleus (nuclear envelope)',160,200,397,236,'center'));
+    a(.3,()=>{L('Chromatin: copied DNA,',845,290,548,300,'center');lab('still loose and thin',845,310,'center',13.5,soft);});
+    a(.45,()=>L('Two centrosomes',800,92,P[1][0]+8,P[1][1]-4,'center'));
+    a(.6,()=>L('Cell membrane',150,430,323,389,'center'));
+    a(.86,()=>lab('Goal of mitosis: two identical cells',500,505,'center',14.5,css('--acc'),800));
+    if(!STAIN)a(.72,()=>L('Mitochondrion',850,430,W(.5*250,.66*180)[0]+12,W(0,.66*180)[1]+2,'center'));}
+  if(i===1){a(.1,()=>L('Chromosomes condense',600,56,CH[1].p0[0]+CX+6,CH[1].p0[1]+CY-10,'center'));
+    a(.3,()=>L('Centrosome moving',150,150,P[0][0]-6,P[0][1]-6,'center'));
+    if(q>.55)a(.55,()=>L('Spindle fibers forming',850,92,P[1][0]+14,P[1][1]-12,'center'));
+    a(.62,()=>chromInset(c,885,412));}
+  if(i===2){if(q<.48&&!DARK)a(.06,()=>L('Nuclear envelope breaks into pieces',190,430,CX-80,CY+76,'center'));
+    a(.3,()=>L('Spindle pole',140,240,P[0][0]-8,P[0][1],'center'));}
+  if(i===3){a(.55,()=>{c.save();c.setLineDash([6,5]);c.strokeStyle=css('--gold');c.lineWidth=2.5;[[90,118],[410,436]].forEach(([y0,y1])=>{c.beginPath();c.moveTo(500,y0);c.lineTo(500,y1);c.stroke();});c.restore();lab('Equatorial plate: the middle of the cell',500,62,'center');});
+    a(.2,()=>L('Spindle pole',140,250,P[0][0]-8,P[0][1],'center'));
+    if(q>.3){const o=st.ct.find(t=>t.j===1&&t.s>0);a(.3,()=>L('Fibers attach at each centromere',840,150,CX+o.C[0]+5,CY+o.C[1]-3,'center'));}}
+  if(i===4)sacOverlay(c,st,q);
+  if(i===5){a(.1,()=>banner(c,'Sister chromatids separate',500,34,css('--btn'),css('--btnink'),15));
+    if(q>.15&&q<.95){arrowLine(c,[440,470],[330,470],css('--gold'),3);arrowLine(c,[560,470],[670,470],css('--gold'),3);}
+    a(.2,()=>lab('Fibers shorten, pulling one copy to each pole',500,500,'center',14.5));
+    a(.8,()=>{setChips(c,W(-205,0)[0],72,'Pole');setChips(c,W(205,0)[0],72,'Pole');lab('one of each at both poles',500,78,'center',14,css('--acc'),800);});}
+  if(i===6){a(.35,()=>L(DARK?'New nucleus forms':'Nuclear envelope re-forms',250,70,W(st.sx(-185),0)[0]-30,CY-56,'center'));
+    a(.4,()=>L('Chromosomes decondense',760,470,W(185,0)[0]+16,CY+30,'center'));
+    a(.62,()=>L('Membrane starts to pinch in',500,40,500,CY-st.ry*(1-st.p*g(0))-3,'center'));}
+  if(i===7){if(st.p<.98)a(.05,()=>L(DARK?'Cell pinches in at the middle':'Contractile ring tightens',500,40,500,CY-st.ry*(1-st.p*g(0))-6,'center'));
+    a(.85,()=>banner(c,'Two cells, each with one full set of chromosomes',500,500,css('--btn'),css('--btnink'),15));}
+  if(i===8){a(.03,()=>banner(c,'Result: two identical daughter cells',500,30,css('--acc'),'#fff',16));
+    a(.22,()=>{setChips(c,W(st.sx(-172.5),0)[0],476,'Cell 1');setChips(c,W(st.sx(172.5),0)[0],476,'Cell 2');});
+    a(.4,()=>{lab('=',500,486,'center',30,css('--acc'),800);lab('identical',500,510,'center',13.5,css('--acc'),800);});
+    a(.6,()=>{setChips(c,500,78,'Parent');lab('same as the parent cell',500,118,'center',13.5,SOFT(),700);});}
+  _c=null;}
+function setChips(c,x,y,t){const w=150;c.save();c.fillStyle=DARK?'#111a2a':css('--bg');c.strokeStyle=DARK?'#33415c':css('--line');c.lineWidth=1.5;c.beginPath();c.roundRect(x-w/2,y-20,w,36,9);c.fill();c.stroke();c.restore();
+  label(c,t+':',x-w/2+10,y+4,'left',INK(),13.5,700,false);CH.forEach((h,j)=>{const xx=x-8+j*18,hh=h.L*.32;c.save();c.strokeStyle=h.c;c.lineCap='round';c.lineWidth=7;c.beginPath();c.moveTo(xx,y-hh/2-2);c.lineTo(xx,y+hh/2-2);c.stroke();c.restore();});}
+function chromInset(c,x,y){const w=220,h=150;c.save();c.fillStyle=DARK?'#0d1524':css('--bg');c.strokeStyle=css('--gold');c.lineWidth=2;c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,12);c.fill();c.stroke();c.restore();
+  label(c,'ONE CONDENSED CHROMOSOME',x,y-h/2+18,'center',DARK?'#f1c75b':'#9a6b00',11.5,800,false);
+  const C=[x-60,y+12];[-1,1].forEach(s=>{const pts=rod([C[0]+s*7,C[1]],0,s,.18,24,34);strokePts(c,pts,shade0(CH[0].c,.62),15,0);strokePts(c,pts,CH[0].c,12.5,0);});
+  c.fillStyle='#26303f';c.beginPath();c.arc(C[0],C[1],4.5,0,7);c.fill();
+  lead(c,x-24,y-26,C[0]+14,C[1]-22,SOFT());label(c,'Sister chromatids',x-20,y-22,'left',INK(),13.5,700,false);label(c,'(identical copies)',x-20,y-6,'left',SOFT(),12.5,400,false);
+  lead(c,x-24,y+34,C[0]+4,C[1]+1,SOFT());label(c,'Centromere',x-20,y+38,'left',INK(),13.5,700,false);}
+function sacOverlay(c,st,q){const ink=INK();banner(c,'Spindle assembly checkpoint (SAC)',500,30,css('--btn'),css('--btnink'),15);
+  const k=Math.floor(cl((q-.08)/.16,0,4));
+  CH.forEach((h,j)=>{const y=CY+h.y+(h.L*(1-h.f)-h.L*h.f)/2,pass=q>.08+.16*(j+1)-.02;if(Math.floor((q-.08)/.16)===j&&q<.72){c.save();c.strokeStyle=css('--gold');c.lineWidth=3;c.beginPath();c.ellipse(500,y,40,h.L*.62,0,0,7);c.stroke();c.restore();}
+    if(pass){c.save();c.fillStyle=css('--acc');c.beginPath();c.arc(560,y,11,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2.6;c.beginPath();c.moveTo(555,y);c.lineTo(559,y+4);c.lineTo(566,y-5);c.stroke();c.restore();}});
+  const x0=772,y0=130,w=216;c.save();c.fillStyle=DARK?'#0d1524':css('--bg');c.strokeStyle=css('--line');c.lineWidth=1.5;c.beginPath();c.roundRect(x0,y0,w,176,12);c.fill();c.stroke();c.restore();
+  label(c,'For every chromosome:',x0+12,y0+24,'left',ink,14,800,false);
+  ['attached to fibers','from BOTH poles?','lined up on the plate?'].forEach((t,m)=>label(c,(m===1?'':'• ')+t,x0+(m===1?26:12),y0+50+m*22,'left',ink,14,400,false));
+  const go=q>.74;c.save();c.fillStyle=go?css('--acc'):'#c92a2a';c.beginPath();c.roundRect(x0+12,y0+122,w-24,40,10);c.fill();c.restore();label(c,go?'All pass ✓  Go!':'Wait…',x0+w/2,y0+148,'center','#fff',15,800,false);if(go)label(c,'Anaphase can begin.',x0+w/2,y0+196,'center',css('--acc'),14,800);
+  if(q<.74)label(c,`checked ${Math.min(4,Math.max(0,Math.floor((q-.06)/.16)))} of 4`,x0+w/2,y0+196,'center',SOFT(),13);}
+/* ---------- plant scene and binary fission ---------- */
+function plantLabels(c,q){_c=c;const T=mix(5.4,8.2,q);
+  banner(c,'Plant cell: no pinching. A cell plate forms.',500,30,css('--btn'),css('--btnink'),15);
+  if(!STAIN)L('Cell wall',120,470,CX-282,CY+150,'center');
+  const cp=E(T,6.35,7.7);if(cp>.15)L(cp<.95?'Cell plate grows outward':'Cell plate becomes the new wall',840,470,CX+3,CY+164*cp*.7,'center');
+  if(T>6.7)L('New nucleus',140,90,CX-185-30,CY-48,'center');_c=null;}
+function fission(c,q){_c=c;const ink=INK(),soft=SOFT(),X=500,Y=200,hh=78;const dk=DARK||matchMedia('(prefers-color-scheme: dark)').matches;
+  const rep=E(q,.08,.36),el=E(q,.38,.6),sep=E(q,.62,.82),pin=.55*E(q,.66,.84)+.45*E(q,.86,.93),gap=24*E(q,.9,.97);
+  const len=mix(160,255,el);
+  const WALL=STAIN?'#8aa6a0':'#6f9a46',MEM=STAIN?'#6d7f9c':'#b98a4f',CY0=STAIN?'rgb(17,22,32)':css('--prok'),DNA=STAIN?'#8fb2ff':'#2f6fd1';
+  /* ---- cell body: union of two capsules ---- */
+  const d=(len+pin*hh-hh)/2,a2=(len-pin*hh+hh)/2,sh=pin>=.999?gap:0;
+  const caps=[X-d-sh,X+d+sh];
+  const cap=(cx,ins)=>{c.beginPath();c.roundRect(cx-a2+ins,Y-hh+ins,2*(a2-ins),2*(hh-ins),hh-ins);};
+  caps.forEach(cx=>{cap(cx,0);c.strokeStyle=WALL;c.lineWidth=12;c.stroke();});
+  caps.forEach(cx=>{cap(cx,0);c.fillStyle=CY0;c.fill();});
+  caps.forEach(cx=>{cap(cx,8);c.strokeStyle=MEM;c.lineWidth=2.5;c.stroke();});
+  caps.forEach(cx=>{cap(cx,9.5);c.fillStyle=CY0;c.fill();});
+  /* septum: new wall + membrane growing in from both sides of the neck */
+  const n=hh*Math.sqrt(Math.max(0,1-pin*pin));
+  if(sep>0&&pin<.999){const g=n*sep;c.save();c.lineCap='round';[-1,1].forEach(sg=>{const y0=Y+sg*n,y1=Y+sg*(n-g);c.strokeStyle=WALL;c.lineWidth=7;c.beginPath();c.moveTo(X,y0);c.lineTo(X,y1);c.stroke();c.strokeStyle=MEM;c.lineWidth=2;[-1,1].forEach(o=>{c.beginPath();c.moveTo(X+o*6,y0-sg*8);c.lineTo(X+o*6,y1);c.stroke();});});c.restore();}
+  /* chromosomes: origin attached to the membrane at the top */
+  const so=mix(0,len*.5,el)+(pin>=.999?gap:0);
+  const R1=46,R2=30;
+  const loopPts=(cx,from,to,ins)=>{const pts=[];const N=60;for(let k=0;k<=N;k++){const t=from+(to-from)*k/N;const wob=1+.03*Math.sin(t*4);pts.push([cx+Math.sin(t)*(R1-ins)*wob,Y-hh+20+ (R2-ins)*(1-Math.cos(t))*wob]);}return pts;};
+  const drawPts=(pts,col,w)=>{c.save();c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.restore();};
+  const ori=(cx)=>{c.save();c.fillStyle='#c0392b';c.strokeStyle=STAIN?'#04060b':'#fff';c.lineWidth=1.5;c.beginPath();c.arc(cx,Y-hh+15,5.5,0,7);c.fill();c.stroke();c.restore();};
+  let forks=null;
+  if(rep<1){/* one chromosome being copied: old loop + new strand growing both ways from the origin */
+    const cx=X;drawPts(loopPts(cx,0,Math.PI*2,0),DNA,4.5);
+    const span=rep*Math.PI;if(span>0){drawPts(loopPts(cx,0,span,8),DNA,4.5);drawPts(loopPts(cx,-span,0,8),DNA,4.5);
+      const f1=loopPts(cx,span,span,4)[0],f2=loopPts(cx,-span,-span,4)[0];forks=[f1,f2];
+      [f1,f2].forEach(f=>{c.save();c.fillStyle=css('--gold');c.strokeStyle=ink;c.lineWidth=1.2;c.beginPath();c.moveTo(f[0],f[1]-8);c.lineTo(f[0]+7,f[1]);c.lineTo(f[0],f[1]+8);c.lineTo(f[0]-7,f[1]);c.closePath();c.fill();c.stroke();c.restore();});}
+    ori(cx);}
+  else{const k=E(el,0,.35);[-1,1].forEach(sg=>{const cx=X+sg*so;const sc=mix(1,.8,el);c.save();c.translate(cx,Y-hh+15);c.scale(sc,sc);c.translate(-cx,-(Y-hh+15));drawPts(loopPts(cx,0,Math.PI*2,sg<0?8*(1-k):0),DNA,4.5);c.restore();ori(cx);});}
+  /* ---- labels by stage ---- */
+  const stg=q<.37?0:q<.61?1:q<.86?2:3;
+  if(stg===0){L('Circular chromosome (no nucleus)',150,120,X-R1+2,Y-hh+20+R2,'center');
+    L('Attached to the cell membrane',850,96,X+5,Y-hh+13,'center');
+    if(forks&&rep>.12)L('Two replication forks copy it',850,300,forks[0][0]+6,forks[0][1]+4,'center');
+    if(!STAIN)L('Cell wall',150,292,X-len+16,Y+hh*.62,'center');}
+  if(stg===1){if(el>.06)L('Two identical copies',150,110,X-so-30,Y-hh+40,'center');
+    L('Cell grows longer, so the copies move apart',820,300,X+len-6,Y+18,'center');
+    arrowLine(c,[X+len+22,Y],[X+len+62,Y],css('--gold'),3);arrowLine(c,[X-len-22,Y],[X-len-62,Y],css('--gold'),3);}
+  if(stg===2)L('New wall and membrane grow inward',850,96,X+4,Y-n*(1-sep*.5),'center');
+  if(stg===3){banner(c,'Two identical daughter cells',500,30,css('--acc'),'#fff',16);L('Each cell: one copy of the chromosome',150,300,X-so,Y-hh+46,'center');}
+  /* stage track */
+  const ST=['Copy the chromosome','Grow; copies move apart','Wall grows inward','Two identical cells'];
+  ST.forEach((t,k)=>{const w=222,x0=34+k*(w+10),y0=318;const on=k===stg,done=k<stg;c.save();c.fillStyle=on?css('--btn'):done?(dk?'#13301f':'#e2f3e8'):(dk?'#0d1524':css('--bg'));c.strokeStyle=on?css('--btn'):css('--line');c.lineWidth=1.5;c.beginPath();c.roundRect(x0,y0,w,34,9);c.fill();c.stroke();c.restore();
+    label(c,`${k+1}. ${t}${done?' ✓':''}`,x0+w/2,y0+22,'center',on?css('--btnink'):done?css('--acc'):soft,14,800,false);});
+  /* same / different card */
+  c.save();c.globalAlpha*=.35+.65*E(q,.86,.95);
+  [[34,'Same as mitosis','✓',['DNA is copied before the cell divides','Each new cell gets one copy','Result: two identical cells']],[506,'Different from mitosis','✕',['No nucleus to break down','One circular chromosome, not many linear ones','No spindle: copies move apart as the cell grows']]].forEach(([x0,h,mk,items])=>{
+    c.save();c.fillStyle=DARK?'#0d1524':css('--bg');c.strokeStyle=css('--line');c.lineWidth=1.5;c.beginPath();c.roundRect(x0,368,460,140,12);c.fill();c.stroke();c.restore();
+    label(c,h,x0+16,392,'left',ink,15,800,false);
+    items.forEach((t,k)=>{label(c,mk,x0+18,420+k*28,'left',mk==='✓'?css('--acc'):'#c92a2a',15,800,false);label(c,t,x0+40,420+k*28,'left',ink,14,400,false);});});
+  c.restore();_c=null;}
+/* ---------- render loop ---------- */
+function caption(){const S=STEPS[cur];$('phs').textContent=S.g.n;$('phs').style.setProperty('--pc',S.g.c);$('cnt').textContent=`Step ${cur} of ${STEPS.length-1}`;$('ttl').textContent=S.t;$('say').textContent=S.s;$('lnk').textContent=S.l;$('mapTxt').textContent=S.m;$('uBtn').hidden=!S.u;$('uBtn').setAttribute('aria-expanded','false');$('uPop').hidden=true;if(S.u)$('uPop').innerHTML=S.u.map(t=>`<p>🔗 ${t}</p>`).join('');
+  STEPS.forEach((s,i)=>{s.btn.classList.toggle('on',i===cur);s.btn.classList.toggle('done',doneSteps.has(i));});}
+const sceneT=(i,q)=>i<=8?i+q:i===9?9:9;
+function sideUpdate(T){const lis=$('enzL').children;const TT=cur>=9?9:T;CHK.forEach(([n,at],j)=>{const d=TT>=at;if(d&&!lis[j].classList.contains('done')){lis[j].classList.add('done','new');setTimeout(()=>lis[j].classList.remove('new'),800);}if(!d)lis[j].classList.remove('done');});
+  $('msvg').innerHTML=mapSVG();}
+function mapSVG(){const P=[['P','#c0392b'],['M','#e67e22'],['A','#d4ac0d'],['T','#5a9e3a'],['C','#2e6fd8']];const g0=GROUPS.indexOf(STEPS[cur].g);
+  const on=k=>(g0===k+1)||(cur===7&&k===4);let s=`<circle cx="52" cy="60" r="38" fill="none" stroke="var(--line)" stroke-width="14"/><path d="M52 22 A38 38 0 0 1 84 40" fill="none" stroke="#9b7fd0" stroke-width="14"/><text x="52" y="57" text-anchor="middle" font-size="11" fill="var(--soft)">cell</text><text x="52" y="70" text-anchor="middle" font-size="11" fill="var(--soft)">cycle</text><text x="94" y="28" font-size="12" font-weight="700" fill="var(--ink)">M</text><path d="M84 40 L108 50" stroke="var(--soft)" stroke-dasharray="2 3"/>`;
+  P.forEach(([t,col],k)=>{const x=114+k*36,act=on(k)||(cur===8&&k===4);s+=`<rect x="${x}" y="40" width="32" height="40" rx="7" fill="${act?col:'var(--bg)'}" stroke="${col}" stroke-width="2.5"/><text x="${x+16}" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="${act?'#fff':col}">${t}</text>`;});
+  if(cur===0||cur===8)s+=`<path d="M60 22 a38 38 0 0 1 ${cur===0?-30:24} 4" stroke="var(--ink)" stroke-width="0"/><circle cx="${cur===0?40:88}" cy="${cur===0?24:52}" r="6" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<text x="${114+90}" y="100" text-anchor="middle" font-size="11" fill="var(--soft)">prophase → cytokinesis</text>`;return s;}
+function render(){if(!view.W)return;view.begin();const c=view.c;window.__boxes=window.__audit?[]:window.__boxes;
+  DARK=STAIN&&cur!==9;HALO=STAIN?(DARK?'#04060b':'#f6ecf1'):null;fno++;
+  if(STAIN){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=DARK?'#04060b':'#f6ecf1';c.fillRect(0,0,view.cv.width,view.cv.height);c.restore();}
+  c.save();
+  if(cur<=8){const T=sceneT(cur,q);c.save();c.translate(CX,CY);const st=drawCell(c,T,STAIN?'fluor':'art');c.restore();stepLabels(c,st,cur,q);}
+  else if(cur===9){const T=mix(5.4,8.2,q);c.save();c.translate(CX,CY);drawCell(c,T,STAIN?'root':'art',{kind:'plant'});c.restore();plantLabels(c,q);}
+  else fission(c,q);
+  c.restore();STEPS[cur].btn.querySelector('i').style.width=(q*100)+'%';HALO=null;}
+let last=0,predWait=false;
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(playing&&!predWait){q+=dt*(+$('sp').value)/STEPS[cur].d;if(q>=1){q=1;doneSteps.add(cur);store.set('done',[...doneSteps]);
+      if(cur<STEPS.length-1&&!$('hold').checked){go(cur+1,true);}else{playing=false;setPlay();caption();}}
+    render();sideUpdate(sceneT(cur,q));}
+  else if(view.dirty){view.dirty=false;render();}
+  requestAnimationFrame(frame);}
+function setPlay(){const b=$('play');if(playing){b.textContent='Pause';b.classList.remove('ready');}else if(q>=1&&cur<STEPS.length-1){b.textContent='Next ▶';b.classList.add('ready');}else if(q>=1){b.textContent='Replay';b.classList.remove('ready');}else{b.textContent='Play';b.classList.add('ready');}}
+function speak(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(STEPS[cur].t+'. '+STEPS[cur].s);u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function introOpen(){return !$('intro').classList.contains('zoom');}
+function go(i,play){if(introOpen()){cur=cl(i,0,STEPS.length-1);caption();zoomIn();return;}cur=cl(i,0,STEPS.length-1);q=0;store.set('step',cur);caption();$('fig').classList.toggle('stain',STAIN&&cur!==9);$('pred').hidden=true;predWait=false;
+  if(play&&$('predOn').checked&&PRED[cur]&&!PRED[cur].done){showPred(cur);}
+  playing=!!play;setPlay();render();sideUpdate(sceneT(cur,0));if(play&&$('auto').checked)speak();}
+function showPred(i){const P0=PRED[i],el=$('pred');predWait=true;el.hidden=false;
+  el.innerHTML=`<button class="skip" type="button">Skip</button><div class="k">🤔 PREDICT FIRST</div><div>${P0.q}</div><div class="po">${P0.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div class="fbk" hidden></div>`;
+  el.querySelector('.skip').onclick=()=>{el.hidden=true;predWait=false;};
+  el.querySelectorAll('.po button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll('.po button').forEach(x=>{x.disabled=true;if(+x.dataset.j===P0.a)x.classList.add('right');});if(j!==P0.a)b.classList.add('wrong');P0.done=1;
+    const f=el.querySelector('.fbk');f.hidden=false;f.innerHTML=`<span>${j===P0.a?'Yes!':'Not quite.'} ${P0.why}</span><button type="button">Watch ▶</button>`;f.querySelector('button').onclick=()=>{el.hidden=true;predWait=false;};});}
+function setStain(v){STAIN=v;store.set('stain',v);$('stainBtn').setAttribute('aria-pressed',v);$('stainBtn').textContent=v?'✏️ Drawing view':'🔬 Stained-slide view';$('fig').classList.toggle('stain',v&&cur!==9);fno++;render();}
+$('stainBtn').onclick=()=>setStain(!STAIN);
+$('play').onclick=()=>{if(introOpen()){zoomIn();return;}if(playing){playing=false;setPlay();return;}if(q>=1){if(cur<STEPS.length-1)go(cur+1,true);else go(0,true);return;}playing=true;setPlay();};
+$('uBtn').onclick=e=>{e.stopPropagation();const o=$('uPop').hidden;$('uPop').hidden=!o;$('uBtn').setAttribute('aria-expanded',o);};document.addEventListener('click',e=>{if(!e.target.closest('#uPop,#uBtn')){$('uPop').hidden=true;$('uBtn').setAttribute('aria-expanded','false');}});
+$('back').onclick=()=>go(cur-1,true);$('next').onclick=()=>go(cur+1,true);$('say1').onclick=speak;
+let sx0=null;$('cv').addEventListener('pointerdown',e=>{sx0=e.clientX;});$('cv').addEventListener('pointerup',e=>{if(sx0==null)return;const d=e.clientX-sx0;sx0=null;if(Math.abs(d)>50)go(cur+(d<0?1:-1),true);});
+document.addEventListener('keydown',e=>{if($('secS').hidden||e.target.closest('input,textarea')||!$('cardModal').hidden)return;if(e.key==='ArrowRight')go(cur+1,true);else if(e.key==='ArrowLeft')go(cur-1,true);else if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='r'||e.key==='R')go(cur,true);else if(e.key==='s'||e.key==='S')setStain(!STAIN);});
+$('setBtn').onclick=()=>{const p=$('setPop');p.hidden=!p.hidden;$('setBtn').setAttribute('aria-expanded',!p.hidden);};
+document.addEventListener('click',e=>{if(!e.target.closest('.tools'))$('setPop').hidden=true;});
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+['hold','auto','predOn'].forEach(id=>{const v=store.get('opt-'+id,null);if(v!=null)$(id).checked=v;$(id).onchange=()=>store.set('opt-'+id,$(id).checked);});
+/* ---- interactive cell cycle (the opening screen) ---- */
+const PH={G1:{t:'G1 · Growth 1',c:'#cfe3f5',a:[-90,60],l:['The cell grows and does its normal job.','It makes proteins and organelles,','building up the size and resources','to support two daughter cells later.']},
+ S:{t:'S · DNA Synthesis',c:'#ffd43b',a:[60,190],l:['Every chromosome is copied.','The two copies, called sister','chromatids, stay joined at the','centromere. (Lesson 4.2)']},
+ G2:{t:'G2 · Growth 2',c:'#d3ecd9',a:[190,245],l:['The cell keeps growing and gets ready','to divide. A checkpoint after G2','makes sure the DNA was copied','correctly before mitosis starts.']},
+ M:{t:'M · Mitosis + cytokinesis',c:'#e5d9f6',a:[245,270],l:['Mitosis divides the nucleus: the','sister chromatids are pulled apart.','Cytokinesis then splits the cell.','This lesson zooms in here.']},
+ G0:{t:'G0 · Resting (arrest)',c:'#e9ecef',l:['Some cells leave the cycle after G1','and stop dividing. Many mature nerve','and muscle cells stay in G0.']}};
+let phSel='G1';const phSeen=new Set(['G1']);
+function cellPic(ph){const X=700,Y=352,chrom=(x,y,dup)=>dup?`<g><rect x="${x-9}" y="${y-22}" width="7" height="44" rx="3.5" fill="#2f4b7c"/><rect x="${x+2}" y="${y-22}" width="7" height="44" rx="3.5" fill="#2f4b7c"/><circle cx="${x}" cy="${y}" r="4.5" fill="#e6a700"/></g>`:`<rect x="${x-3.5}" y="${y-22}" width="7" height="44" rx="3.5" fill="#2f4b7c"/>`;
+  const cell=(x,y,rx,ry,inner)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff6f0" stroke="#d9a88a" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${Math.min(rx,ry)*.55}" fill="#eef3fb" stroke="#8aa2c8" stroke-width="2"/>${inner}`;
+  const org=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="#f2a5a5"/>`;
+  if(ph==='G1')return cell(X,Y,58,46,chrom(X,Y,0)+org(X-38,Y-22)+org(X+36,Y+24))+`<text x="${X+80}" y="${Y+4}" font-size="14" fill="#5a6680">1 copy of each</text><text x="${X+80}" y="${Y+22}" font-size="14" fill="#5a6680">chromosome</text>`;
+  if(ph==='S')return cell(X,Y,62,48,chrom(X,Y,1)+org(X-40,Y-22)+org(X+40,Y+22))+`<text x="${X+84}" y="${Y+4}" font-size="14" fill="#5a6680">2 sister</text><text x="${X+84}" y="${Y+22}" font-size="14" fill="#5a6680">chromatids</text>`;
+  if(ph==='G2')return cell(X,Y,70,52,chrom(X-6,Y,1)+org(X-48,Y-24)+org(X+46,Y+26)+org(X-44,Y+26))+`<text x="${X+90}" y="${Y+4}" font-size="14" fill="#5a6680">copied and</text><text x="${X+90}" y="${Y+22}" font-size="14" fill="#5a6680">checked</text>`;
+  if(ph==='M')return `<path d="M${X-6} ${Y-40} C${X-40} ${Y-58} ${X-108} ${Y-40} ${X-108} ${Y} C${X-108} ${Y+40} ${X-40} ${Y+58} ${X-6} ${Y+40} C${X-14} ${Y+14} ${X-14} ${Y-14} ${X-6} ${Y-40}Z" fill="#fff6f0" stroke="#d9a88a" stroke-width="2.5"/><path d="M${X+6} ${Y-40} C${X+40} ${Y-58} ${X+108} ${Y-40} ${X+108} ${Y} C${X+108} ${Y+40} ${X+40} ${Y+58} ${X+6} ${Y+40} C${X+14} ${Y+14} ${X+14} ${Y-14} ${X+6} ${Y-40}Z" fill="#fff6f0" stroke="#d9a88a" stroke-width="2.5"/><circle cx="${X-58}" cy="${Y}" r="24" fill="#eef3fb" stroke="#8aa2c8" stroke-width="2"/><circle cx="${X+58}" cy="${Y}" r="24" fill="#eef3fb" stroke="#8aa2c8" stroke-width="2"/>${chrom(X-58,Y,0)}${chrom(X+58,Y,0)}<text x="${X+128}" y="${Y+4}" font-size="14" fill="#5a6680">2 identical</text><text x="${X+128}" y="${Y+22}" font-size="14" fill="#5a6680">cells</text>`;
+  return cell(X,Y,50,40,chrom(X,Y,0))+`<text x="${X+72}" y="${Y+4}" font-size="14" fill="#5a6680">not</text><text x="${X+72}" y="${Y+22}" font-size="14" fill="#5a6680">dividing</text>`;}
+function introSVG(){const cx=270,cy=255,R=175,r=105,D=Math.PI/180;
+  const seg=(k)=>{const P=PH[k],[a0,a1]=P.a.map(v=>v*D),p=a=>[cx+R*Math.cos(a),cy+R*Math.sin(a)],pi=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1),[x2,y2]=pi(a1),[x3,y3]=pi(a0);const lg=a1-a0>Math.PI?1:0;const am=(a0+a1)/2,tx=cx+(R+r)/2*Math.cos(am),ty=cy+(R+r)/2*Math.sin(am);const on=phSel===k;
+    return `<g data-ph="${k}" style="cursor:pointer" role="button" aria-label="${P.t}"><path id="seg${k}" d="M${x0} ${y0}A${R} ${R} 0 ${lg} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${lg} 0 ${x3} ${y3}Z" fill="${P.c}" stroke="${on?'#12203a':'#fff'}" stroke-width="${on?5:3}" opacity="${on?1:.82}"/><text x="${tx}" y="${ty+9}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="${k==='S'?34:k==='M'?20:27}" fill="#1d2a44" pointer-events="none">${k}</text>${phSeen.has(k)&&!on?`<circle cx="${tx}" cy="${ty-20}" r="8" fill="#1f8a4c" pointer-events="none"/><path d="M${tx-4} ${ty-20}l3 3l5-6" stroke="#fff" stroke-width="2" fill="none" pointer-events="none"/>`:''}</g>`;};
+  const P=PH[phSel];const g0on=phSel==='G0';
+  const card=`<rect x="520" y="26" width="360" height="460" rx="16" fill="#ffffff" stroke="#d6dde6" stroke-width="1.5"/><rect x="520" y="26" width="360" height="8" rx="4" fill="${P.c==='#e9ecef'?'#adb5bd':P.c}"/>
+    <text x="544" y="74" font-family="Archivo" font-weight="800" font-size="25" fill="#12203a">${P.t}</text>
+    ${P.l.map((t,k)=>`<text x="544" y="${110+k*27}" font-size="17.5" fill="#12203a">${t}</text>`).join('')}
+    ${cellPic(phSel)}
+    ${phSel==='M'?`<g data-go="1" style="cursor:pointer"><rect x="560" y="440" width="280" height="38" rx="10" fill="#1f8a4c"/><text x="700" y="465" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#fff" pointer-events="none">Deep dive: divide the cell ▶</text></g>`:`<g data-next="1" style="cursor:pointer"><rect x="640" y="440" width="200" height="38" rx="10" fill="#12203a"/><text x="740" y="465" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" fill="#fff" pointer-events="none">Next phase ▶</text></g>`}`;
+  $('isvg').innerHTML=['G1','S','G2','M'].map(seg).join('')+
+   `<text x="${cx}" y="${cy-10}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="22" fill="#1d2a44">The cell cycle</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="15" fill="#5a6680">interphase = G1 + S + G2</text><text x="${cx}" y="${cy+38}" text-anchor="middle" font-size="14" fill="#5a6680">tap a phase</text>
+   <g data-ph="G0" style="cursor:pointer"><path d="M${cx+140} ${cy-140} Q${cx+170} ${cy-185} ${cx+186} ${cy-195}" stroke="#adb5bd" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle cx="${cx+200}" cy="${cy-206}" r="24" fill="#e9ecef" stroke="${g0on?'#12203a':'#adb5bd'}" stroke-width="${g0on?4:2}"/><text x="${cx+200}" y="${cy-199}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="18" fill="#1d2a44" pointer-events="none">G0</text></g>`+card;}
+function phNext(){const o=['G1','S','G2','M'],i=o.indexOf(phSel);phSel=o[(i+1)%4];phSeen.add(phSel);introSVG();}
+$('isvg').addEventListener('click',e=>{const g=e.target.closest('[data-ph],[data-go],[data-next]');if(!g)return;if(g.dataset.go){zoomIn();return;}if(g.dataset.next){phNext();return;}phSel=g.dataset.ph;phSeen.add(phSel);introSVG();});
+introSVG();
+function zoomXf(){const sv=$('isvg'),seg=$('segM');if(!seg)return 'scale(2.6)';const R=sv.getBoundingClientRect(),b=seg.getBoundingClientRect();const cx=b.left+b.width/2-R.left,cy=b.top+b.height/2-R.top,k=3.2;return `translate(${R.width/2-k*cx}px,${R.height/2-k*cy}px) scale(${k})`;}
+function zoomIn(){const iv=$('intro');const sv=$('isvg');iv.style.transition='';sv.style.transition='';phSel='M';phSeen.add('M');introSVG();sv.style.transform=zoomXf();iv.classList.add('zoom');store.set('intro',1);setTimeout(()=>{go(cur,true);},1400);}
+$('introGo').onclick=zoomIn;
+function zoomOut(){playing=false;setPlay();try{speechSynthesis.cancel();}catch(e){}$('pred').hidden=true;predWait=false;const iv=$('intro'),sv=$('isvg');
+  phSel='M';introSVG();sv.style.transition='none';sv.style.transform=zoomXf();iv.style.transition='opacity .45s ease';iv.classList.remove('zoom');void iv.offsetWidth;
+  requestAnimationFrame(()=>{sv.style.transition='';sv.style.transform='';});$('introGo').textContent=`Zoom back into step ${cur} ▶`;$('introMsg').innerHTML='Tap any phase to review it. The cell divides in <b>M phase</b>.';}
+$('zm').onclick=()=>{$('setPop').hidden=true;zoomOut();};$('zout').onclick=zoomOut;
+function sizeCap(){const c=document.querySelector('.cap');if(!c||!c.offsetParent)return;c.style.minHeight='';const keep=cur;let mx=0;for(let i=0;i<STEPS.length;i++){cur=i;caption();mx=Math.max(mx,c.offsetHeight);}cur=keep;caption();c.style.minHeight=mx+'px';}
+let capT=null;window.addEventListener('resize',()=>{clearTimeout(capT);capT=setTimeout(sizeCap,150);});
+try{document.fonts&&document.fonts.ready.then(sizeCap);}catch(e){}
+cur=store.get('step',0);caption();setPlay();sizeCap();setStain(STAIN);
+requestAnimationFrame(t=>{last=t;render();sideUpdate(sceneT(cur,0));frame(t);});
+window.__mit={stateAt,drawCell,go:(i,qq)=>{cur=i;q=qq;caption();render();sideUpdate(sceneT(cur,q));},view,STEPS,makeView,label,lead,arrowLine,banner,css,cl,E,Ln,mix,store,setStain,CH,setPause:()=>{playing=false;}};
+
+/* =============== TABS =============== */
+const TABS=[['tabS','secS'],['tabL','secL'],['tabK','secK'],['tabR','secR'],['tabE','secE']];
+function tab(id){TABS.forEach(([t,s])=>{$(t).setAttribute('aria-selected',t===id);$(s).hidden=t!==id;});store.set('tab',id);if(id!=='tabS'){playing=false;setPlay();}
+  if(id==='tabL'){bv.size();dv.size();drawEx();drawDrill();}if(id==='tabK'){kCancel();kv.size();drawLab();}else kCancel();if(id==='tabR')showQ();if(id==='tabE')exRender();if(id==='tabS'){sizeCap();view.size();render();}}
+TABS.forEach(([t])=>$(t).onclick=()=>tab(t));
+
+/* =============== NAME THAT PHASE =============== */
+const PHZ=[
+ {k:'inter',n:'Interphase',c:'#8a94a6',T:[.2,.75],nuc:'One nucleus with a clear edge',chr:'Not visible as separate chromosomes; DNA looks grainy',look:'A dark dot (nucleolus) inside one intact nucleus',
+  clue:['One nucleus with a clear, unbroken edge','No separate chromosomes: the DNA looks grainy or thread-like','Often a dark dot (the nucleolus) inside the nucleus','On a real slide, most cells look like this, since interphase is the longest part of the cycle']},
+ {k:'pro',n:'Prophase',c:'#c0392b',T:[1.62,2.28],nuc:'Edge fading or breaking up',chr:'Thick, visible, scattered',look:'Visible chromosomes, but not in any line',
+  clue:['Chromosomes visible as thick threads or X shapes','They are scattered, not in a line','The nucleus edge is fading or breaking into pieces','Stained spindle: two star-shaped poles forming']},
+ {k:'met',n:'Metaphase',c:'#e67e22',T:[3.8,4.9],nuc:'None',chr:'In one line across the middle',look:'A single line of chromosomes',
+  clue:['All chromosomes in one line across the middle','No nucleus','Stained spindle: fibers reach from both poles to the line, like a football shape']},
+ {k:'ana',n:'Anaphase',c:'#d4ac0d',T:[5.35,5.85],nuc:'None',chr:'Two groups moving apart',look:'Two V-shaped groups with a gap between',
+  clue:['Two groups of chromosomes moving toward opposite ends','V shapes: the arms trail behind as each one is pulled','A widening gap in the middle; the cell looks stretched','No nucleus yet']},
+ {k:'tel',n:'Telophase',c:'#5a9e3a',T:[6.55,6.95],nuc:'Two forming',chr:'Clustered at two ends, loosening',look:'Two nuclei forming; the cell is starting to pinch or build a plate',
+  clue:['Two clusters at opposite ends of one cell','New nucleus edges forming around each cluster','Chromosomes loosening back into threads','Animal cell starting to pinch in; plant cell starting a plate']},
+ {k:'cyt',n:'Cytokinesis',c:'#2e6fd8',T:[7.5,8.6],nuc:'Two complete',chr:'Loose again (like interphase)',look:'Two finished nuclei; the cell is splitting or already split',
+  clue:['Two complete nuclei that look like interphase','Animal: pinched deeply or split in two. Plant: a full line (new wall) across the middle','Ends with two separate daughter cells']}];
+const STY=[['art','Drawing'],['fluor','Fluorescent stain'],['root','Root-tip stain']];
+let exPh=store.get('exPh',2),exSty=store.get('exSty','art');
+const bv=makeView($('bc'),1000,440,'ex',()=>drawEx());
+$('phRow').innerHTML=PHZ.map((p,j)=>`<button type="button" data-p="${j}" style="--pc:${p.c}" aria-pressed="${j===exPh}">${p.n}</button>`).join('');
+$('styRow').innerHTML=STY.map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${k===exSty}">${n}</button>`).join('');
+$('phRow').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;exPh=+b.dataset.p;store.set('exPh',exPh);drawEx();};
+$('styRow').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;exSty=b.dataset.s;store.set('exSty',exSty);drawEx();};
+$('cmpT').innerHTML=`<tr><th></th><th>Nucleus</th><th>Chromosomes</th></tr>`+PHZ.map((p,j)=>`<tr data-r="${j}"><td><i class="dot" style="background:${p.c}"></i>${p.n}</td><td>${p.nuc}</td><td>${p.chr}</td></tr>`).join('');
+/* draw one specimen: style, T, rotation, scale, seed, with a slide background */
+function specimen(c,v,style,T,rot,sc,seed){c.save();
+  if(style==='fluor'){c.fillStyle='#04060b';c.fillRect(-200,-200,v.VW+400,v.VH+400);}
+  if(style==='root'){c.fillStyle='#f6ecf1';c.fillRect(-200,-200,v.VW+400,v.VH+400);
+    /* neighbouring root-tip cells, all in interphase */
+    const r=rng(seed||3),cw=564*sc,ch=336*sc;c.save();c.translate(v.VW/2,v.VH/2);c.rotate(rot);
+    for(let gy=-2;gy<=2;gy++)for(let gx=-2;gx<=2;gx++){if(!gx&&!gy)continue;const off=gy%2?cw*.35:0;c.save();c.translate(gx*cw+off,gy*ch);c.scale(sc,sc);
+      c.fillStyle='#f2dbe7';c.strokeStyle='#c79bb5';c.lineWidth=9;c.beginPath();c.roundRect(-282,-168,564,336,10);c.fill();c.stroke();
+      const nx=(r()-.5)*220,ny=(r()-.5)*90;nucleusFill(c,nx,ny,92+r()*14,1,'root');envelope(c,nx,ny,96,1,0,1,'#8d5a9e','root');nucleolus(c,nx+18,ny-12,14,1,'root');c.restore();}
+    c.restore();}
+  c.translate(v.VW/2,v.VH/2);c.rotate(rot);c.scale(sc,sc);drawCell(c,T,style);c.restore();
+  if(style==='root'){c.save();c.strokeStyle='#ffd43b';c.lineWidth=3;c.setLineDash([8,6]);const w=600*sc,h=370*sc;c.translate(v.VW/2,v.VH/2);c.rotate(rot);c.strokeRect(-w/2,-h/2,w,h);c.restore();}}
+function drawEx(){if($('secL').hidden||$('bubV').hidden)return;const v=bv;v.size();v.begin();const c=v.c;const P=PHZ[exPh];
+  [...$('phRow').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===exPh));[...$('styRow').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===exSty));
+  const T=(P.T[0]+P.T[1])/2;HALO=exSty==='fluor'?'#04060b':null;
+  specimen(c,v,exSty,T,0,exSty==='root'?.66:.82,5);
+  const ink=exSty==='fluor'?'#eef3ff':exSty==='root'?'#3a1449':css('--ink');if(exSty==='root'){c.save();c.fillStyle='rgba(255,255,255,.9)';c.strokeStyle='#c79bb5';c.beginPath();c.roundRect(12,10,420,62,10);c.fill();c.stroke();c.restore();}label(c,P.n,24,36,'left',ink,22,800);
+  label(c,exSty==='art'?'Drawing':exSty==='fluor'?'Fluorescent stain: DNA blue, spindle green':'Onion root tip: DNA stained purple; outlined cell',24,60,'left',exSty==='fluor'?'#a9b8d4':exSty==='root'?'#6b4a78':css('--soft'),14,400);
+  HALO=null;
+  $('clueCard').innerHTML=`<h3><i class="dot" style="background:${P.c}"></i>${P.n}: look for</h3><ul class="clue">${P.clue.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  [...$('cmpT').querySelectorAll('tr[data-r]')].forEach(r=>r.classList.toggle('hl',+r.dataset.r===exPh));}
+/* ---- drill ---- */
+const DRC=[['inter','Interphase'],['pro','Prophase'],['met','Metaphase'],['ana','Anaphase'],['telc','Telophase / cytokinesis']];
+const dv=makeView($('dc'),1000,440,'drill',()=>drawDrill());
+const dr={set:[],i:0,ans:[],first:store.get('drFirst',null),hint:false};
+function newSet(){const r=rng((Date.now()&0xffff)+7);const cls=['inter','pro','met','ana','telc'];let items=[];cls.forEach(k=>items.push(k,k));
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+  const sty=['art','fluor','root','fluor','root','art','root','fluor','art','root'];
+  dr.set=items.map((k,i)=>{const p=k==='telc'?PHZ[r()<.5?4:5]:PHZ.find(p=>p.k===k);const T=mix(p.T[0],p.T[1],r());const s=sty[i];const rot=s==='fluor'?(r()-.5)*1.2:s==='root'?(r()-.5)*.12:(r()-.5)*.6;return{k,p,T,s,rot,seed:Math.floor(r()*999)};});
+  dr.i=0;dr.ans=[];dr.hint=false;drawDrill();}
+function drawDrill(){if($('secL').hidden||$('drV').hidden)return;if(!dr.set.length){newSet();return;}const it=dr.set[dr.i],v=dv;v.size();v.begin();const c=v.c;HALO=it.s==='fluor'?'#04060b':null;
+  specimen(c,v,it.s,it.T,it.rot,it.s==='root'?.6:.66,it.seed);HALO=null;
+  $('clueCard').innerHTML=`<h3>Drill tips</h3><p style="margin:0;font-size:14.5px">The clue cards are hidden while you practice. Use the table below and the reading order. Some cells are rotated or shown in a different stain, just like real slides.</p>`;[...$('cmpT').querySelectorAll('tr[data-r]')].forEach(r=>r.classList.remove('hl'));
+  const done=dr.ans.length;$('drN').textContent=`Cell ${dr.i+1} of 10`;$('drS').textContent=`First-try score: ${dr.ans.filter(a=>a.ok).length}/${done}`;
+  $('drP').innerHTML=dr.set.map((_,j)=>`<i class="${dr.ans[j]?dr.ans[j].ok?'g':'r':j===dr.i?'o':''}"></i>`).join('');
+  $('drQ').textContent=it.s==='root'?'Which phase is the outlined cell in?':'Which phase is this cell in?';
+  const A=dr.ans[dr.i];
+  $('drB').innerHTML=DRC.map(([k,n])=>{let cls='';if(A){if(k===it.k)cls='right';else if(A.pick===k)cls='wrong';}return`<button type="button" data-k="${k}" class="${cls}" ${A?'disabled':''}>${n}</button>`;}).join('');
+  $('drH').innerHTML=A?'':dr.hint?`<div class="drhint">💡 Work through it: ① Can you see separate chromosomes? ② If so, are they scattered, in one line, or in two groups? ③ Are new nuclei forming, and is the cell splitting?</div>`:`<button type="button" id="drHint" style="margin-top:8px">💡 Hint</button>`;
+  const hb=$('drHint');if(hb)hb.onclick=()=>{dr.hint=true;drawDrill();};
+  $('drB').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;dr.ans[dr.i]={pick:k,ok:k===it.k};
+    if(dr.ans.filter(Boolean).length===10&&!dr.first){dr.first={sc:dr.ans.filter(a=>a.ok).length};store.set('drFirst',dr.first);}drawDrill();});
+  if(A){const nm=it.p.n;$('drF').innerHTML=`<div class="drfb ${A.ok?'':'no'}"><b>${A.ok?'Yes: '+nm+'.':'Not quite. This is '+nm+'.'}</b> Clue: ${it.p.clue[0].toLowerCase()}; ${it.p.clue[1].charAt(0).toLowerCase()+it.p.clue[1].slice(1)}.</div><div class="drbtns">${dr.i<9?'<button type="button" id="drNx" class="go" style="background:var(--acc);border-color:var(--acc);color:#fff">Next cell ▶</button>':`<span style="font-weight:700;align-self:center">Set done: ${dr.ans.filter(a=>a.ok).length}/10 on the first try.</span><button type="button" id="drNew">New set of 10</button>`}</div>`;
+    const nx=$('drNx');if(nx)nx.onclick=()=>{dr.i++;dr.hint=false;drawDrill();};const nw=$('drNew');if(nw)nw.onclick=newSet;}else $('drF').innerHTML='';}
+$('vBub').onclick=()=>{$('vBub').setAttribute('aria-pressed','true');$('vDr').setAttribute('aria-pressed','false');$('bubV').hidden=false;$('drV').hidden=true;bv.size();drawEx();};
+$('vDr').onclick=()=>{$('vDr').setAttribute('aria-pressed','true');$('vBub').setAttribute('aria-pressed','false');$('bubV').hidden=true;$('drV').hidden=false;dv.size();drawDrill();};
+
+/* =============== BREAK-IT LAB =============== */
+const KO=[
+ {id:'spindle',n:'No spindle fibers',s:'a drug blocks them',
+  o:['Chromosomes condense but can’t line up; the cell stays stuck','Chromosomes line up, then separate in random directions','The cell divides normally, just more slowly than usual','Each daughter cell ends up with half of every chromosome'],
+  x:'With no spindle fibers, nothing can attach to the chromosomes or move them. They condense and scatter, but never reach the middle. The checkpoint sees unattached chromosomes and holds the cell in mitosis.',r:{id:'no: the cell never divides',line:'no',sac:'holds the cell',set:'never separated',cells:'1 cell, stuck in mitosis'}},
+ {id:'env',n:'Envelope won’t break down',s:'nucleus stays closed',
+  o:['Fibers can’t reach the chromosomes, so the cell stays stuck','The cell skips metaphase and goes straight to anaphase','The chromosomes are pulled apart inside the old nucleus','The cell divides, but neither daughter cell gets a nucleus'],
+  x:'The spindle forms outside the nucleus, but the envelope blocks the fibers from reaching the chromosomes. No attachments means no lining up, and the checkpoint keeps the cell waiting.',r:{id:'no: the cell never divides',line:'no',sac:'holds the cell',set:'never separated',cells:'1 cell, stuck in mitosis'}},
+ {id:'sac',n:'Checkpoint switched off',s:'and one chromosome is slow',
+  o:['Anaphase starts anyway, so one cell gets both orange copies','The cell waits in metaphase until the orange chromosome attaches','The orange chromosome is copied again so that both cells get one','The orange chromosome is broken down, so neither cell gets one'],
+  x:'The orange chromosome is attached to only one pole. A working checkpoint would wait. With the checkpoint off, anaphase starts anyway, both orange chromatids are pulled to the same pole, and the daughter cells are no longer identical.',r:{id:'no',line:'all but one',sac:'ignored',set:'no: one extra, one missing',cells:'2 cells, not identical'}},
+ {id:'stuck',n:'Chromatids stay stuck',s:'one pair never lets go',
+  o:['The stuck pair goes to one pole: one cell gets two, the other none','The stuck pair stays in the middle and is cut in half during cytokinesis','The stuck chromosome is copied again, so each pole still gets one','Both daughter cells share the stuck chromosome between their nuclei'],
+  x:'Everything lines up and the checkpoint passes. But at anaphase the teal sisters never let go of each other, so the whole pair is dragged to one pole. One daughter cell gets two teal copies and the other gets none.',r:{id:'no',line:'yes',sac:'passed',set:'no: one extra, one missing',cells:'2 cells, not identical'}},
+ {id:'cyto',n:'No cytokinesis',s:'the ring never forms',
+  o:['Two nuclei form, but they stay inside one large cell','The nucleus does not divide either, so one nucleus forms','Two cells form, but neither one ends up with a nucleus','The chromosomes don’t separate, so they stay in the middle'],
+  x:'Mitosis (dividing the nucleus) and cytokinesis (dividing the cytoplasm) are separate jobs. Mitosis works, so two identical nuclei form, but with no contractile ring the cell never splits: one big cell with two nuclei.',r:{id:'no: it never splits in two',line:'yes',sac:'passed',set:'yes',cells:'1 cell with 2 nuclei'}}];
+const kv=makeView($('kc'),1000,520,'lab',()=>drawLab());
+let kSel=null,kT=0,kRun=false,kPick=null,kRaf=0;const kRec=store.get('kRec',{});
+function kUI(){$('kos').innerHTML=KO.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="${kSel===k.id}"><span><b>${k.n}</b><br><small style="font-weight:400">${k.s}</small></span>${kRec[k.id]?`<span class="mk">${kRec[k.id].ok?'✓':'done'}</span>`:''}</button>`).join('');
+  $('kos').querySelectorAll('button').forEach(b=>b.onclick=()=>{kCancel();kSel=b.dataset.k;kT=0;kPick=null;kUI();drawLab();});
+  const K=KO.find(k=>k.id===kSel);
+  if(!K){$('kPred').innerHTML='<em style="color:var(--soft);font-size:14px">Choose something to break first.</em>';$('kRun').disabled=true;$('kMsg').textContent='Choose something to break.';}
+  else{const fin=kT>=1;$('kPred').innerHTML=K.o.map((o,j)=>{let cls=kPick===j?'sel':'';if(fin){if(j===K.a)cls='right';else if(j===kPick)cls='wrong';}return`<button type="button" data-j="${j}" class="${cls}" ${kRun||fin?'disabled':''}>${o}</button>`;}).join('');
+    $('kPred').querySelectorAll('button').forEach(b=>b.onclick=()=>{kPick=+b.dataset.j;kUI();});
+    $('kRun').disabled=kPick==null||kRun;$('kRun').textContent=fin?'Run again':'Run the cell';$('kMsg').textContent=kRun?'Running…':kPick==null?'Pick a prediction first.':fin?'':'Ready.';}
+  const K2=K;if(K2&&kT>=1){const r=K2.r;$('kOut').innerHTML=`<div class="idres">Two identical daughter cells? <b>${r.id}</b></div><div class="readout"><span>Chromosomes lined up?</span><b>${r.line}</b><span>Checkpoint</span><b>${r.sac}</b><span>Each nucleus got one copy of every chromosome?</span><b class="${r.set==='yes'?'ok':'bad'}">${r.set}</b><span>At the end</span><b>${r.cells}</b></div><p style="margin:8px 0 0;color:var(--ink)">${kPick===K2.a?'✓ Your prediction matched. ':'✗ Your prediction did not match. '}${K2.x}</p>`;}
+  else $('kOut').innerHTML='Run the cell to see what happened.';
+  const n=Object.keys(kRec).length,ok=Object.values(kRec).filter(r=>r.ok).length;$('kScore').textContent=`${n} of ${KO.length} run · ${ok} predicted on the first try`;
+  $('kMis').innerHTML=KO.map(k=>`<li class="${kRec[k.id]?'done':''}"><span class="box">✓</span><span><b>Break: ${k.n}</b></span></li>`).join('');}
+function kCancel(){if(kRun){kRun=false;cancelAnimationFrame(kRaf);kT=0;kPick=null;kUI();drawLab();}}
+$('kRun').onclick=()=>{const K=KO.find(k=>k.id===kSel);if(!K||kPick==null||kRun)return;if(kT>=1){kT=0;kPick=null;kUI();drawLab();return;}kRun=true;kUI();let t0=null;const dur=12000;
+  const step=t=>{if(!kRun)return;if(t0==null)t0=t;kT=Math.min(1,(t-t0)/dur);drawLab();if(kT<1)kRaf=requestAnimationFrame(step);else{kRun=false;if(!kRec[K.id]){kRec[K.id]={ok:kPick===K.a};store.set('kRec',kRec);}kUI();}};kRaf=requestAnimationFrame(step);};
+function drawLab(){if($('secK').hidden)return;const v=kv;v.size();v.begin();const c=v.c;const K=KO.find(k=>k.id===kSel);const T=kSel?mix(0,8.7,kT):0;const ko=K?{[K.id]:1}:{};
+  c.save();c.translate(CX,CY);const st=drawCell(c,T,'art',{ko});c.restore();
+  const ink=css('--ink');
+  if(!K){label(c,'Choose something to break →',500,505,'center',css('--soft'),15);return;}
+  banner(c,'Broken: '+K.n,500,30,'#c92a2a','#fff',15);
+  const ph=T<1?'Interphase':T<3?'Prophase':T<5?'Metaphase':T<6?'Anaphase':T<7?'Telophase':'Cytokinesis';
+  if(kT>0){const stuck=(K.id==='spindle'||K.id==='env')&&T>4;label(c,stuck?(T>5.2?'Stuck: the checkpoint will not let anaphase start':'Checkpoint: waiting…'):ph,500,505,'center',stuck?'#c92a2a':ink,15,800);}
+  if(kT>=1&&(K.id==='sac'||K.id==='stuck')){label(c,'2 copies',CX-172-38,456,'center','#c92a2a',15,800);label(c,'0 copies',CX+172+38,456,'center','#c92a2a',15,800);const col=CH[K.id==='sac'?3:2].c;[[-1],[1]].forEach(([s])=>{c.save();c.strokeStyle=col;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(CX+s*(172+38)-12,474);c.lineTo(CX+s*(172+38)+12,474);c.stroke();c.restore();});}
+  if(K.id==='sac'&&T>2.9&&T<5.2){const o=st.ct.find(t=>t.j===3&&t.s>0);L2(c,'not attached to this pole',820,420,CX+o.C[0]+6,CY+o.C[1]+8);}
+  if(K.id==='stuck'&&T>5.1&&T<6.2){const o=st.ct.find(t=>t.j===2&&t.s>0);L2(c,'sisters still joined',820,430,CX+o.C[0]+4,CY+o.C[1]+10);}
+  if(K.id==='env'&&T>2.4&&T<6){L2(c,'envelope still intact',160,430,CX-80,CY+70);}
+  if(K.id==='cyto'&&kT>=1)label(c,'one cell, two nuclei',500,478,'center','#c92a2a',15,800);}
+function L2(c,t,tx,ty,px,py){lead(c,tx,ty-16,px,py,css('--soft'));label(c,t,tx,ty,'center',css('--ink'),14.5);}
+
+/* put the correct answer (authored first) at a planned position */
+function keyify(items,seq){let n=0;items.forEach(it=>{if(it.kind||!it.o)return;const p=seq[n++%seq.length];const o=it.o.slice(),w=it.w?it.w.slice():null;const right=o.shift();if(w)w.shift();o.splice(p,0,right);if(w)w.splice(p,0,'');it.o=o;if(w)it.w=w;it.a=p;});}
+keyify(KO,[2,0,3,1,0]);
+
+/* =============== REVIEW =============== */
+const TOP={big:'Cell division basics',sp:'S phase connections',res:'The result: two identical cells',pro:'Prophase',met:'Metaphase and the checkpoint',ana:'Anaphase and telophase',cyt:'Cytokinesis',id:'Identifying phases',cx:'Connections'};
+const RQ=[
+ {tp:'big',st:0,q:'Why does a cell grow and build up resources before it divides?',o:['So each of the two daughter cells starts with enough','So there is room for the chromosomes made in prophase','So the nuclear envelope stretches until it breaks','So the centrosomes are pushed to opposite ends'],x:'Before dividing, a cell increases in size, copies its DNA, and builds up enough resources to support two daughter cells.',w:['','No chromosomes are made in prophase; they were copied in S phase.','The envelope breaks down in an organized way; it is not stretched until it tears.','The centrosomes are moved by the spindle, not by the cell growing.']},
+ {tp:'big',st:10,q:'How does a bacterium divide?',o:['It copies its DNA, grows longer, then splits in two','It uses a spindle to pull its chromosomes apart','It splits its cytoplasm, then copies its DNA','It forms a nucleus around each DNA copy, then splits'],x:'Prokaryotes divide by binary fission: the DNA is copied as the cell lengthens, then a new membrane and cell wall form across the middle.',w:['','Bacteria have no spindle and do not go through mitosis.','The DNA must be copied first, or one cell would get no DNA.','Bacteria have no nucleus at any point.']},
+ {tp:'big',st:10,q:'Why is binary fission in prokaryotes simpler than mitosis?',o:['They lack a nucleus and have one circular chromosome','They copy their DNA after the cell has split','They break down the cell wall instead of a nucleus','Their chromosomes line up without needing a spindle'],x:'Prokaryotes have no nucleus, and their single circular chromosome is attached to the membrane, so the cell separates the copies simply by lengthening. No envelope, spindle or phases are needed.',w:['','The DNA is copied before the cell splits, as in eukaryotes.','The cell wall stays; new wall is added in the middle.','Prokaryotes do not line chromosomes up at all.']},
+ {tp:'sp',st:0,q:'What would happen if a cell skipped S phase and went straight into mitosis?',o:['Its chromosomes would have no second copy for the other cell','It could not build a spindle, since that is made in S phase','Its chromosomes could not condense; that happens in S phase','Its nuclear envelope would not be able to break down'],x:'S phase copies every chromosome into two sister chromatids. Without that copy, there would be nothing to send to the second cell.',w:['','The spindle forms in prophase, not S phase.','Chromosomes condense in prophase, not S phase.','The envelope breaks down in prophase whether or not DNA was copied.']},
+ {tp:'pro',st:1,q:'Why do chromosomes condense in prophase?',o:['Compact chromosomes can be moved without tangling or breaking','Condensing copies the DNA so that each cell gets a full set','Condensing breaks the nuclear envelope from the inside','Compact chromosomes can slip out through the nuclear pores'],x:'Long, loose chromatin would tangle and break when pulled. Coiled up, each chromosome can be moved as one compact unit.',w:['','The DNA was already copied in S phase.','The envelope breaks down by itself; condensing does not push it apart.','Chromosomes stay in place until the envelope breaks down; they never squeeze through pores.']},
+ {tp:'pro',st:1,q:'In an animal cell, where do the spindle fibers grow from?',o:['The two centrosomes at opposite ends of the cell','The centromere in the middle of each chromosome','The nuclear envelope as it breaks into pieces','The cell membrane where it will later pinch in'],x:'In prophase, the two centrosomes move to opposite ends of the cell, and spindle fibers (microtubules) grow out from them.',w:['','The centromere is where fibers attach later, not where they grow from.','The envelope breaks down; it does not make fibers.','The membrane pinches in during cytokinesis; it does not make fibers.']},
+ {tp:'pro',st:2,q:'Why must the nuclear envelope break down before metaphase?',o:['So spindle fibers can reach the chromosomes','So spindle fibers can be built from its pieces','So the chromosomes can be copied in the cytoplasm','So the chromosomes can uncoil and spread out'],x:'The chromosomes are inside the nucleus and the spindle forms outside it. The envelope breaks down so the fibers can reach the centromeres in metaphase.',w:['','The fibers grow from the centrosomes, not from envelope pieces.','The chromosomes were copied in S phase, inside the nucleus.','The chromosomes stay condensed until telophase.']},
+ {tp:'met',st:3,kind:'tap',tap:'centro',q:'Tap a centromere on any chromosome.',x:'The centromere is the narrow point where the two sister chromatids are joined. It is also where spindle fibers attach.'},
+ {tp:'sp',st:0,q:'During DNA replication in S phase, which enzyme unzips the double helix?',o:['Helicase','DNA polymerase','DNA ligase','Primase'],x:'Lesson 4.2: helicase breaks the hydrogen bonds between bases, opening the helix so each strand can be copied.',w:['','DNA polymerase builds the new strands; it does not unzip.','Ligase seals gaps between DNA fragments.','Primase lays down short RNA primers.']},
+ {tp:'met',st:3,q:'What happens in metaphase?',o:['Chromosomes line up across the middle of the cell','Sister chromatids separate and move to opposite poles','Chromosomes condense and the spindle starts to form','New nuclear envelopes form around each set'],x:'In metaphase, the chromosomes line up on the equatorial plate, in the middle of the cell.',w:['','That is anaphase.','That is prophase.','That is telophase.']},
+ {tp:'met',st:3,q:'In metaphase, each chromosome is attached to spindle fibers from which pole?',o:['Both poles, with one sister chromatid facing each pole','A single pole, chosen at random for each chromosome','The pole that happens to be nearer to it','Neither pole yet; the fibers attach in anaphase'],x:'Each sister chromatid is attached to fibers from the pole it faces. Being pulled from both sides is what holds the chromosome in the middle.',w:['','With only one pole attached, both copies could end up in the same cell.','Distance does not decide it; both poles must be attached.','The fibers attach in metaphase, well before anaphase.']},
+ {tp:'sp',st:0,q:'Pick any sister chromatid in a dividing cell. Which DNA strands does it contain?',o:['One old strand from the parent and one new strand','Two new strands, built from scratch in S phase','Two old strands; the new DNA went to its sister','Old and new pieces mixed along both of its strands'],x:'Lesson 4.2: replication is semiconservative. Each sister chromatid keeps one parent strand and gets one new strand built on it.',w:['','Each new strand is built on an old strand, which stays.','Both sisters get one new strand each; neither is all old.','Each strand stays whole: one is entirely old, one entirely new.']},
+ {tp:'met',st:4,q:'When does the spindle assembly checkpoint (SAC) act?',o:['Just before anaphase starts','Just before S phase starts','Just after telophase ends','Just after prophase starts'],x:'The SAC acts at the end of metaphase. Anaphase cannot start until every chromosome is attached to fibers from both poles and lined up.',w:['','A different checkpoint, in G1, acts before S phase.','After telophase the cell is finishing cytokinesis; the SAC is long past.','In early prophase the spindle is only starting to form, so there is nothing to check yet.']},
+ {tp:'met',st:4,q:'One chromosome in a cell is not yet attached to the spindle. What does a working checkpoint do?',o:['Holds the cell in metaphase until that chromosome attaches','Starts anaphase and leaves that chromosome in the middle','Sends that chromosome to whichever pole is closer','Removes that chromosome so the rest can separate'],x:'The checkpoint stops the cell from separating any chromatids until every chromosome is attached. Then all of them separate at once.',w:['','A working checkpoint does not let anaphase start at all.','Sending both copies to one pole is the error the checkpoint prevents.','The cell keeps all of its chromosomes; it waits instead.']},
+ {tp:'met',st:4,q:'What could go wrong if a cell skipped the spindle assembly checkpoint?',o:['One cell could get both copies of a chromosome','Some chromosomes could be copied again in prophase','The cell could divide before its chromosomes condense','Spindle fibers could cut some chromosomes in half'],x:'If anaphase starts while a chromosome is attached to only one pole, both of its chromatids can be pulled to that pole. One cell gets an extra copy, and the other gets none.',w:['','Copying happens in S phase, not in mitosis.','The checkpoint comes after condensing, in metaphase.','Spindle fibers pull at the centromere; they do not cut chromosomes.']},
+ {tp:'ana',st:5,q:'What separates at the start of anaphase?',o:['The two sister chromatids of each chromosome','The two strands of each DNA double helix','The two centrosomes at the poles of the cell','The two matching chromosomes from each parent'],x:'In anaphase the sister chromatids of every chromosome let go of each other at the centromere and move to opposite poles.',w:['','The double helix stays together; each chromatid is a whole DNA molecule.','The centrosomes moved apart back in prophase.','Matching chromosomes from each parent separate in meiosis, not mitosis.']},
+ {tp:'ana',st:5,q:'During anaphase, what provides the pull toward the poles?',o:['Spindle fibers attached at each centromere shorten','The cell membrane pinches in and squeezes inward','The new nuclear envelopes form and drag them along','The chromosomes drift apart once they are let go'],x:'The spindle fibers attached at each centromere shorten, pulling the chromatids to the poles, centromere first.',w:['','Pinching in happens later, in cytokinesis.','New envelopes form after the chromatids reach the poles.','They are pulled; drifting would scatter them randomly.']},
+ {tp:'res',st:5,q:'At the end of anaphase, how do the two groups of chromosomes at the poles compare?',o:['They match: each pole has one copy of every chromosome','One pole has the long chromosomes, the other the short','Each pole gets a random half of the chromatids','One pole gets the older copies, the other the newer'],x:'Each chromosome sent one sister chromatid to each pole, so both poles get one copy of every chromosome.',w:['','Every chromosome, long or short, sends one copy each way.','It is not random: one sister of every chromosome goes to each pole.','Each sister chromatid has one old and one new DNA strand (from S phase), so neither copy is older.']},
+ {tp:'ana',st:6,q:'Which events happen in telophase?',o:['Nuclear envelopes re-form and chromosomes decondense','Chromosomes condense and the nuclear envelope breaks down','Chromosomes line up and the checkpoint is checked','Sister chromatids separate and spindle fibers shorten'],x:'In telophase, a nuclear envelope forms around each set and the chromosomes loosen back into chromatin.',w:['','That is prophase.','That is metaphase.','That is anaphase.']},
+ {tp:'ana',st:6,q:'What happens to the spindle fibers in telophase?',o:['They break down once the chromatids reach the poles','They attach to each centromere for the first time','They pull each chromosome into the middle line','They start growing out from the two centrosomes'],x:'Once the chromatids reach the poles, the spindle has done its job and breaks down.',w:['','Fibers attach in metaphase.','Lining up happens in metaphase.','The fibers start growing in prophase.']},
+ {tp:'sp',st:0,q:'During DNA replication in S phase, why is the lagging strand made in short Okazaki fragments?',o:['Polymerase builds 5′→3′, which points away from the fork','The lagging template is too short to be copied in one piece','Helicase cuts the lagging template into short pieces first','The fragments form in prophase as the DNA condenses'],x:'Lesson 4.2: new DNA grows only 5′→3′. On the lagging strand, that direction points away from the moving fork, so the strand is built in pieces that ligase joins.',w:['','Both templates are the same length.','Helicase unzips; it does not cut the DNA.','Okazaki fragments are made in S phase, during replication.']},
+ {tp:'cyt',st:7,q:'What is cytokinesis?',o:['Division of the cytoplasm into two daughter cells','Division of the nucleus into two new nuclei','Copying of the organelles before the cell divides','Breakdown of the spindle after anaphase ends'],x:'Cytokinesis splits the cytoplasm, giving two cells with their own membranes. Mitosis is the division of the nucleus.',w:['','That is mitosis.','Organelles are built up during interphase.','The spindle breaks down in telophase.']},
+ {tp:'cyt',st:7,q:'How does cytokinesis happen in an animal cell?',o:['A ring pinches the membrane in until the cell splits','A new cell wall grows across the middle of the cell','Spindle fibers slice the cytoplasm into two halves','The nucleus splits and pulls the membrane apart'],x:'A contractile ring tightens around the middle, like a drawstring, forming a cleavage furrow that deepens until the cell splits.',w:['','That happens in plant cells; animal cells have no cell wall.','The spindle has broken down by then and does not cut the cell.','The nuclei form first, but they do not pull the cell apart.']},
+ {tp:'cyt',st:9,q:'Why does a plant cell build a cell plate during cytokinesis?',o:['Its rigid cell wall can’t be squeezed into two parts','It has no cell membrane, so it builds walls instead','It has no spindle, so it cannot separate chromosomes','Its nucleus is too large to fit between two cells'],x:'A cell wall is rigid. Instead of pinching, the cell builds a cell plate across the middle, which becomes the new cell wall.',w:['','Plant cells do have a cell membrane, just inside the wall.','Plant cells use a spindle in mitosis, just like animal cells.','By cytokinesis there are two small nuclei, one for each new cell.']},
+ {tp:'cyt',st:8,q:'A cell finishes mitosis, but cytokinesis fails. What is the result?',o:['One cell with two identical nuclei','Two cells, each with half of a nucleus','One cell with one nucleus and loose DNA','Two cells, one of them with no nucleus'],x:'Mitosis divides the nucleus, so two nuclei still form. Without cytokinesis, they stay in one cell.',w:['','No cells split, and the nuclei are whole.','Two nuclei form; no DNA is left loose.','No cells split at all.']},
+ {tp:'res',st:8,q:'A new daughter cell enters G1. What does each of its chromosomes look like?',o:['A single chromatid, until it is copied in the next S phase','Two sister chromatids, ready to divide again right away','Half of a chromatid, because the DNA was split in two','A pair of chromosomes joined together at one centromere'],x:'Anaphase separated the sisters, so each chromosome is now a single chromatid. It is copied again in the next S phase.',w:['','Its sister went to the other cell; it must be copied in S phase before dividing again.','Each chromatid is a whole DNA molecule; nothing was split in half.','The joined pair separated in anaphase.']},
+ {tp:'sp',st:0,q:'Why are two sister chromatids identical?',o:['In S phase, bases were added by complementary pairing','In prophase, one chromatid copies the other as they coil','In G1, the cell copies the genes it is using most','In metaphase, the spindle swaps pieces so the copies match'],x:'Lesson 4.2: DNA replication adds each new base by complementary pairing (A with T, G with C), so both copies have the same sequence.',w:['','Copying happens in S phase, not prophase.','The whole chromosome is copied, in S phase, not just some genes.','The spindle only moves chromosomes; it does not change them.']},
+ {tp:'res',st:8,q:'A cell’s four chromosomes are labeled A, B, C and D. Which describes the two daughter cells after mitosis and cytokinesis?',o:['Each cell has A, B, C and D, the same as the parent cell','One cell has A and B, and the other has C and D','Each cell has two of the four, chosen at random','One cell gets the full set, and the other gets copies later'],x:'Each chromosome sends one sister chromatid to each pole, so both daughter cells get A, B, C and D: the same set as each other and as the parent.',w:['','That would split the set in half. Mitosis gives every cell the whole set.','Nothing is random: one copy of every chromosome goes to each pole.','Both cells get their full set during mitosis, not afterward.']},
+ {tp:'res',st:8,q:'A daughter cell ended up missing one chromosome. Why is that a problem?',o:['It lacks the DNA instructions that chromosome carries','It has too much DNA left to fit in its nucleus','It can no longer copy any DNA in its next S phase','It will divide twice as fast as its sister cell'],x:'Every chromosome carries genes the cell needs. A cell missing one lacks those instructions, which is why mitosis must give each cell one copy of every chromosome.',w:['','It has less DNA, not too much.','It can still copy the chromosomes it has.','Missing DNA does not make a cell divide faster.']},
+ {tp:'id',st:3,kind:'tap',tap:'rowMet',q:'These cells are stained so DNA glows blue and the spindle glows green. Tap the cell in metaphase.',x:'Metaphase: all chromosomes in one line across the middle, with spindle fibers reaching it from both poles.'},
+ {tp:'id',st:5,kind:'tap',tap:'rowAna',q:'These are onion root-tip cells. Tap the cell in anaphase.',x:'Anaphase: two V-shaped groups of chromosomes moving to opposite ends, with no nucleus.'},
+ {tp:'id',st:6,kind:'tap',tap:'rowTel',q:'Tap the cell in telophase.',x:'Telophase: a new envelope forms around each cluster at the two ends of the cell, and the cell begins to pinch in.'},
+ {tp:'id',st:6,q:'On a slide, one cell has a cluster of chromosomes at each end and is starting to pinch in at the middle. Which phase is it in?',o:['Telophase','Anaphase','Metaphase','Prophase'],x:'Clusters at both ends plus a membrane starting to pinch in fit telophase (your checklist: “cell membrane starts pinching in”).',w:['','In anaphase the groups are still moving apart and the cell is not pinching yet.','In metaphase the chromosomes are in one line in the middle.','In prophase the chromosomes are scattered in one cell, not clustered at two ends.']},
+ {tp:'id',st:0,q:'A stained cell has one round nucleus with a sharp edge and grainy DNA, with no separate chromosomes. What is the best conclusion?',o:['It is in interphase, between divisions','It is in metaphase, with the line hidden','It is in telophase, just after dividing','It has no DNA and cannot divide again'],x:'An intact nucleus with no visible chromosomes is the sign of interphase. Most cells on a slide look like this.',w:['','In metaphase there is no nucleus, and the chromosomes are clearly visible.','In telophase there are two nuclei forming, not one.','The grainy stain inside the nucleus is the DNA.']},
+ {tp:'id',st:3,kind:'order',q:'Put these events of mitosis and cytokinesis in order.',items:['Chromosomes condense and the spindle forms','The nuclear envelope breaks down','Fibers attach and chromosomes line up in the middle','The checkpoint confirms every chromosome is attached','Sister chromatids separate and move to the poles','Nuclear envelopes re-form and the cytoplasm divides'],x:'Prophase (condense, spindle forms, envelope breaks down) → metaphase (fibers attach, line up, checkpoint) → anaphase (separate) → telophase and cytokinesis (new nuclei, two cells).'},
+ {tp:'cx',st:1,ns:1,q:'Spindle fibers are made of microtubules. Microtubules are part of which cell structure?',o:['The cytoskeleton','The endoplasmic reticulum','The Golgi apparatus','The cell wall'],x:'Unit 2: microtubules are part of the cytoskeleton, the network of protein fibers that gives a cell its shape and moves things inside it.',w:['','The ER is a membrane network that makes proteins and lipids.','The Golgi modifies and ships proteins.','Animal cells have no cell wall, and walls are made of cellulose.']},
+ {tp:'cx',st:5,ns:1,q:'Building the spindle and moving chromosomes take energy. In a human cell, where is most of that ATP made?',o:['In the mitochondria, by cellular respiration','In the nucleus, by the condensing chromosomes','In the chloroplasts, by photosynthesis','In the ribosomes, by protein synthesis'],x:'Unit 3: most of a human cell’s ATP comes from cellular respiration in the mitochondria.',w:['','Chromosomes do not make ATP.','Human cells have no chloroplasts.','Ribosomes use energy to build proteins; they do not make ATP.']},
+ {tp:'cx',st:9,ns:1,q:'A plant’s cell plate becomes a new cell wall. Which polysaccharide is the wall mostly made of?',o:['Cellulose','Starch','Glycogen','Chitin'],x:'Unit 1/2: plant cell walls are made mostly of cellulose, a polymer of glucose.',w:['','Starch is how plants store glucose, not what walls are made of.','Glycogen is how animals store glucose.','Chitin makes fungal cell walls and insect exoskeletons.']}
+];
+keyify(RQ,[3,3,2,2,1,2,0,3,3,1,1,2,1,0,1,3,3,0,3,2,2,0,2,0,3,0,0,1,1,0,0,1,2]);
+const rvS=store.get('rv',{});let rvI=store.get('rvI',0),ordPick=[];
+/* tap figures */
+const ROWS={rowMet:{sty:'fluor',ph:['ana','inter','met','tel','pro'],ans:2},rowAna:{sty:'root',ph:['pro','ana','inter','cyt','met'],ans:1},rowTel:{sty:'art',ph:['met','pro','ana','inter','tel'],ans:4}};
+const PT=k=>{const p=PHZ.find(p=>p.k===k);return(p.T[0]+p.T[1])/2;};
+function tapGeom(Q){if(Q.tap==='centro'){return CH.map(h=>[500,235+h.y]);}const R=ROWS[Q.tap];return R.ph.map((_,i)=>[100+i*200,150]);}
+function drawTap(Q,cv){const v=cv.__v||(cv.__v=makeView(cv,1000,Q.tap==='centro'?470:300,'tap',()=>drawTap(Q,cv)));v.size();v.begin();const c=v.c;const S=rvS[RQ.indexOf(Q)];
+  if(Q.tap==='centro'){c.save();c.translate(500,235);drawCell(c,4.3,'art');c.restore();}
+  else{const R=ROWS[Q.tap];if(R.sty==='fluor'){c.fillStyle='#04060b';c.fillRect(-50,-50,1100,600);}if(R.sty==='root'){c.fillStyle='#f6ecf1';c.fillRect(-50,-50,1100,600);}
+    R.ph.forEach((k,i)=>{c.save();c.translate(100+i*200,150);c.scale(R.sty==='root'?.34:.28,R.sty==='root'?.34:.28);drawCell(c,PT(k),R.sty);c.restore();label(c,'Cell '+'ABCDE'[i],100+i*200,262,'center',R.sty==='fluor'?'#eef3ff':R.sty==='root'?'#3a1449':css('--ink'),16,800,R.sty==='fluor'?false:undefined);});}
+  if(S){const pts=tapGeom(Q);if(S.pt){c.strokeStyle=S.ok?'#1f8a4c':'#c92a2a';c.lineWidth=3;c.beginPath();c.arc(S.pt[0],S.pt[1],14,0,7);c.stroke();}
+    c.strokeStyle='#2fbf6b';c.lineWidth=4;if(Q.tap==='centro')pts.forEach(([x,y])=>{c.beginPath();c.arc(x,y,16,0,7);c.stroke();});else{const[x,y]=pts[ROWS[Q.tap].ans];c.beginPath();c.roundRect(x-98,y-86,196,184,14);c.stroke();}}
+  return v;}
+function tapHit(Q,x,y){const pts=tapGeom(Q);if(Q.tap==='centro')return pts.some(([a,b])=>Math.hypot(x-a,y-b)<24)?1:-1;const i=Math.round((x-100)/200);if(i<0||i>4||Math.abs(y-160)>125)return 0;return i===ROWS[Q.tap].ans?1:-1;}
+function showQ(){const Q=RQ[rvI],S=rvS[rvI],box=$('rvq');const n=RQ.length,nm=RQ.filter(q=>q.tp!=='cx').length,done=RQ.filter((q,j)=>q.tp!=='cx'&&rvS[j]).length;$('rvp').textContent=Q.tp==='cx'?`Optional ${rvI-nm+1} of ${n-nm}`:`Question ${rvI+1} of ${nm} · ${done} answered`;$('rvbar').style.width=(done/nm*100)+'%';
+  let h=`<div class="rvq">${Q.tp==='cx'?'<p class="optnote">Optional: connect to earlier lessons. Not part of your main review score.</p>':''}<h3>${Q.q}</h3>`;
+  if(!Q.kind){h+=`<div class="rvo">${Q.o.map((o,j)=>{let cls='';if(S){if(j===Q.a)cls='right';else if(S.picks.includes(j))cls='wrong';}return`<button type="button" data-j="${j}" class="${cls}" ${S&&S.solved?'disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`;}).join('')}</div>`;}
+  if(Q.kind==='tap')h+=`<div class="tapfig" style="aspect-ratio:1000/${Q.tap==='centro'?470:300}"><canvas id="tapc" aria-label="Figure for tapping"></canvas></div><p style="margin:0;color:var(--soft);font-size:14px">${S&&S.solved?'':'Tap directly on the figure.'}</p>`;
+  if(Q.kind==='order'){const sel=S&&S.solved?S.order:ordPick;const pool=Q.items.map((t,j)=>j).sort((a,b)=>((a*5+2)%6)-((b*5+2)%6));
+    h+=`<div class="seq">${sel.length?sel.map((j,k)=>`<span class="${S&&S.solved&&!S.ok&&j!==k?'bad':''}">${k+1}. ${Q.items[j]}</span>`).join(''):'<em>Tap the events below in order.</em>'}</div><div class="pool">${pool.filter(j=>!sel.includes(j)).map(j=>`<button type="button" data-o="${j}">${Q.items[j]}</button>`).join('')}</div>${S&&S.solved?'':`<div class="seqtools"><button type="button" id="ordU" ${sel.length?'':'disabled'}>Undo</button><button type="button" id="ordC" ${sel.length<Q.items.length?'disabled':''}>Check order</button></div>`}`;}
+  if(S&&S.solved){const ok=S.ok,pick=S.picks?S.picks[0]:null;let why=Q.x;if(!Q.kind&&!ok&&Q.w&&Q.w[pick])why=`<b>About ${'ABCD'[pick]}:</b> ${Q.w[pick]}<br><b>Why ${'ABCD'[Q.a]} is right:</b> ${Q.x}`;
+    if(Q.kind==='order'&&!ok)why=`Correct order: ${Q.items.map((t,k)=>`${k+1}. ${t}`).join(' → ')}<br>${Q.x}`;
+    h+=`<div class="rvx ${ok?'':'no'}"><p><b>${ok?'Correct on the first try.':'Not on the first try.'}</b> ${why}</p><button type="button" id="seeStep">See step ${Q.st} in the model</button></div>`;}
+  box.innerHTML=h+'</div>';
+  box.querySelectorAll('.rvo button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;const s=rvS[rvI]||(rvS[rvI]={picks:[]});if(s.solved)return;s.picks.push(j);s.ok=s.picks[0]===Q.a;s.solved=true;store.set('rv',rvS);showQ();});
+  if(Q.kind==='tap'){const cv=$('tapc');requestAnimationFrame(()=>{const v=drawTap(Q,cv);cv.onclick=e=>{if(rvS[rvI]&&rvS[rvI].solved)return;const[x,y]=v.toV(e.clientX,e.clientY);const r=tapHit(Q,x,y);if(r===0)return;rvS[rvI]={picks:[r],ok:r===1,solved:true,pt:[x,y]};store.set('rv',rvS);showQ();};});}
+  if(Q.kind==='order'){box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ordPick.push(+b.dataset.o);showQ();});const u=$('ordU');if(u)u.onclick=()=>{ordPick.pop();showQ();};const c2=$('ordC');if(c2)c2.onclick=()=>{rvS[rvI]={order:ordPick.slice(),ok:ordPick.every((j,k)=>j===k),solved:true};ordPick=[];store.set('rv',rvS);showQ();};}
+  const ss=$('seeStep');if(ss)ss.onclick=()=>{tab('tabS');$('intro').classList.add('zoom');go(Q.st,true);};
+  $('rvback').disabled=rvI===0;$('rvnext').textContent=rvI===n-1?'See my results card':rvI===nm-1?'Optional: connections ▶':'Next ▶';store.set('rvI',rvI);}
+$('rvback').onclick=()=>{if(rvI>0){rvI--;ordPick=[];showQ();}};$('rvnext').onclick=()=>{if(rvI<RQ.length-1){rvI++;ordPick=[];showQ();}else openCard();};
+new ResizeObserver(()=>{const cv=$('tapc');if(cv&&!$('secR').hidden)drawTap(RQ[rvI],cv);}).observe($('secR'));
+
+/* =============== EXTENSION =============== */
+const FONT='font-family="Atkinson Hyperlegible, Arial, sans-serif"';
+const ax=(x0,y0,w,h)=>`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+h}" stroke="#111" stroke-width="1.4"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="#111" stroke-width="1.4"/>`;
+function lineFig(o){const x0=70,y0=18,w=380,h=200;const X=v=>x0+(v-o.x[0])/(o.x[1]-o.x[0])*w,Y=v=>y0+h-(v-o.y[0])/(o.y[1]-o.y[0])*h;let s=`<svg viewBox="0 0 480 290" ${FONT} font-size="13" fill="#111">`+ax(x0,y0,w,h);
+  o.xt.forEach(t=>s+=`<line x1="${X(t)}" y1="${y0+h}" x2="${X(t)}" y2="${y0+h+5}" stroke="#111"/><text x="${X(t)}" y="${y0+h+19}" text-anchor="middle">${t}</text>`);
+  o.yt.forEach(t=>s+=`<line x1="${x0-5}" y1="${Y(t)}" x2="${x0}" y2="${Y(t)}" stroke="#111"/><text x="${x0-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`);
+  s+=`<text x="${x0+w/2}" y="${y0+h+40}" text-anchor="middle" font-weight="700">${o.xl}</text><text transform="translate(18 ${y0+h/2}) rotate(-90)" text-anchor="middle" font-weight="700">${o.yl}</text>`;
+  if(o.ev){s+=`<line x1="${X(o.ev[0])}" y1="${y0}" x2="${X(o.ev[0])}" y2="${y0+h}" stroke="#111" stroke-dasharray="3 3"/><text x="${X(o.ev[0])+4}" y="${y0+12}" font-size="12">${o.ev[1]}</text>`;}
+  o.s.forEach((se,k)=>{s+=`<polyline points="${se.d.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#111" stroke-width="1.3" ${se.dash?'stroke-dasharray="5 3"':''}/>`;
+    se.d.forEach(p=>{const cx=X(p[0]),cy=Y(p[1]);if(p[2])s+=`<line x1="${cx}" y1="${Y(p[1]+p[2])}" x2="${cx}" y2="${Y(p[1]-p[2])}" stroke="#111"/><line x1="${cx-4}" y1="${Y(p[1]+p[2])}" x2="${cx+4}" y2="${Y(p[1]+p[2])}" stroke="#111"/><line x1="${cx-4}" y1="${Y(p[1]-p[2])}" x2="${cx+4}" y2="${Y(p[1]-p[2])}" stroke="#111"/>`;s+=se.m==='o'?`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#111"/>`:`<rect x="${cx-4.5}" y="${cy-4.5}" width="9" height="9" fill="#fff" stroke="#111" stroke-width="1.4"/>`;});
+    const ly=(o.ly||y0+8)+k*18,lx=o.lg||x0+w-170;s+=se.m==='o'?`<circle cx="${lx}" cy="${ly}" r="4.5" fill="#111"/>`:`<rect x="${lx-4.5}" y="${ly-4.5}" width="9" height="9" fill="#fff" stroke="#111" stroke-width="1.4"/>`;s+=`<text x="${lx+10}" y="${ly+4}" font-size="12">${se.n}</text>`;});
+  return s+'</svg>';}
+function barFig(o){const vw=o.vw||480,x0=o.vw?62:80,y0=18,w=o.vw?vw-80:360,h=200,Y=v=>y0+h-v/o.max*h;const bw=Math.min(70,w/o.b.length*.6),gap=w/o.b.length;let s=`<svg viewBox="0 0 ${vw} ${o.tall?300:280}" ${FONT} font-size="13" fill="#111">`+ax(x0,y0,w,h);
+  o.yt.forEach(t=>s+=`<line x1="${x0-5}" y1="${Y(t)}" x2="${x0}" y2="${Y(t)}" stroke="#111"/><text x="${x0-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`);
+  o.b.forEach(([n,v,f,e,n2],k)=>{const bx=x0+gap*k+(gap-bw)/2;s+=`<rect x="${bx}" y="${Y(v)}" width="${bw}" height="${y0+h-Y(v)}" fill="${f}" stroke="#111" stroke-width="1.2"/>`;
+    if(e)s+=`<line x1="${bx+bw/2}" y1="${Y(v+e)}" x2="${bx+bw/2}" y2="${Y(v-e)}" stroke="#111" stroke-width="1.3"/><line x1="${bx+bw/2-6}" y1="${Y(v+e)}" x2="${bx+bw/2+6}" y2="${Y(v+e)}" stroke="#111"/><line x1="${bx+bw/2-6}" y1="${Y(v-e)}" x2="${bx+bw/2+6}" y2="${Y(v-e)}" stroke="#111"/>`;
+    s+=`<text x="${bx+bw/2}" y="${Y(v+(e||0))-6}" text-anchor="middle" font-weight="700">${o.lab?o.lab(v):v}</text><text x="${bx+bw/2}" y="${y0+h+19}" text-anchor="middle">${n}</text>${n2?`<text x="${bx+bw/2}" y="${y0+h+34}" text-anchor="middle">${n2}</text>`:''}`;});
+  return s+`<text transform="translate(22 ${y0+h/2}) rotate(-90)" text-anchor="middle" font-weight="700">${o.yl}</text><text x="${x0+w/2}" y="${y0+h+(o.tall?58:44)}" text-anchor="middle" font-weight="700">${o.xl}</text></svg>`;}
+const EX=[
+ {n:'Counting a root tip',k:'CASE 1 · how long each phase lasts',h:'Counting cells in an onion root tip',bg:'Root tips grow quickly, so many of their cells are dividing at any moment. Cells are not in step with each other, so the share of cells in a phase reflects how long that phase lasts.',me:'A student stained a root tip, examined 200 cells, and recorded the phase of each one. In this root tip, one full cell cycle takes about 16 hours.',
+  fig:()=>barFig({max:100,yt:[0,20,40,60,80,100],yl:'Cells in phase (%)',xl:'Phase',lab:v=>v+'%',b:[['Interphase',84,'#bbb'],['Prophase',7,'#444'],['Metaphase',3,'#444'],['Anaphase',2,'#444'],['Telophase',4,'#444']]}),
+  cap:'Figure 1. Percent of 200 root-tip cells observed in each phase (168, 14, 6, 4 and 8 cells). Simulated data typical of onion root-tip counts.',
+  q:[{q:'Which conclusion is best supported by the data?',o:['Interphase takes up most of the cell cycle','Anaphase is the longest phase of mitosis','Most of these cells were not alive when stained','Prophase and telophase take exactly the same time'],x:'Because cells are not in step, the most common phase on the slide is the one that lasts longest. 84% of cells were in interphase.'},
+     {q:'About how long does metaphase last in these cells?',o:['About 30 minutes','About 3 hours','About 5 minutes','About 1 hour'],x:'3% of 16 hours: 0.03 × 16 h ≈ 0.5 h, about 30 minutes.'},
+     {q:'What percent of the cells were in mitosis (any phase from prophase to telophase)?',o:['16%','84%','32%','3%'],x:'14 + 6 + 4 + 8 = 32 dividing cells out of 200, which is 16%. This is called the mitotic index.'}]},
+ {n:'Spindle blockers',k:'CASE 2 · the spindle',h:'A drug that stops spindle fibers from forming',bg:'Some cancer drugs work by blocking the microtubules that make up the spindle.',me:'Two dishes of dividing human cells were grown side by side. One received the drug at time 0. Every 4 hours, the percent of cells in mitosis was counted.',
+  fig:()=>lineFig({x:[0,24],y:[0,60],xt:[0,4,8,12,16,20,24],yt:[0,10,20,30,40,50,60],xl:'Time after drug added (h)',yl:'Cells in mitosis (%)',lg:110,s:[{n:'Drug added',m:'o',d:[[0,4],[4,12],[8,21],[12,30],[16,38],[20,44],[24,49]]},{n:'No drug',m:'s',dash:1,d:[[0,4],[4,5],[8,4],[12,4],[16,5],[20,4],[24,4]]}]}),
+  cap:'Figure 2. Percent of cells in mitosis over 24 hours, with and without a spindle-blocking drug. Simulated data based on studies of microtubule-targeting drugs.',
+  q:[{q:'Why does the percent of cells in mitosis keep rising in the drug dish?',o:['Cells enter mitosis but can’t pass the checkpoint, so they pile up','The drug makes cells copy their DNA faster, so more cells divide','Cells finish mitosis faster, so more of them are counted','The drug kills cells in interphase, leaving dividing cells behind'],x:'Cells still start mitosis, but with no spindle their chromosomes never attach. The spindle assembly checkpoint holds them in mitosis, so they collect over time.'},
+     {q:'What would most of the drug-treated cells in mitosis look like?',o:['Condensed chromosomes scattered, no nucleus, no line','Chromosomes in a neat line with fibers from both poles','Two groups of chromosomes moving to opposite poles','Two new nuclei inside a cell that is pinching in'],x:'They get through prophase (condensing, envelope breakdown) but cannot line up without a spindle.'},
+     {q:'Why are drugs like this used against cancer?',o:['Cancer cells divide often, so they are stopped more than most cells','The drug can enter cancer cells but not normal cells','Cancer cells have no checkpoints, so the drug cannot affect them','The drug repairs mutations in the DNA of the cancer cells'],x:'The drug affects any dividing cell, and cancer cells divide far more often than most normal cells. Normal cells that divide often, like those in hair follicles, are also affected, which causes side effects.'}]},
+ {n:'A weak checkpoint',k:'CASE 3 · the checkpoint',h:'What happens when the checkpoint is weakened',bg:'Some cancer cells have a weakened spindle assembly checkpoint.',me:'Scientists compared normal cells with cells engineered to have a weak checkpoint. They timed how long each cell spent in mitosis, and counted daughter cells with the wrong number of chromosomes.',
+  fig:()=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${barFig({vw:270,max:40,yt:[0,10,20,30,40],yl:'Time in mitosis (min)',xl:'Cells',tall:1,b:[['Normal',30,'#bbb',3,'checkpoint'],['Weak',18,'#444',3,'checkpoint']]})}${barFig({vw:270,max:20,yt:[0,5,10,15,20],yl:'Wrong number (%)',xl:'Cells',tall:1,lab:v=>v+'%',b:[['Normal',1,'#bbb',.5,'checkpoint'],['Weak',12,'#444',2,'checkpoint']]})}</div>`,
+  cap:'Figure 3. Left: mean time from nuclear envelope breakdown to anaphase. Right: daughter cells with the wrong number of chromosomes. Error bars ±1 SD. Simulated data based on studies of checkpoint-weakened cells.',
+  q:[{q:'Why do weak-checkpoint cells spend less time in mitosis?',o:['They start anaphase before every chromosome is attached','Their chromosomes are copied faster during prophase','Their spindle fibers pull the chromosomes harder','They skip telophase and go straight to cytokinesis'],x:'The checkpoint’s job is to wait until all chromosomes are attached. A weak checkpoint stops waiting early, so anaphase starts sooner.'},
+     {q:'What does the right-hand graph show about weak-checkpoint cells?',o:['About 12% of daughters have the wrong chromosome number','About 12% of the cells get stuck partway through mitosis','Their daughters have about 12% less DNA than normal','About 12% of their chromosomes break in anaphase'],x:'The right-hand graph counts daughter cells with the wrong number of chromosomes: about 12% for weak-checkpoint cells, compared with about 1% for normal cells. Starting anaphase early lets both copies of a chromosome go to one cell.'},
+     {q:'Which statement best links these data to the goal of mitosis?',o:['The checkpoint trades a little time for identical daughter cells','The checkpoint makes mitosis both faster and more accurate','The checkpoint is needed in cancer cells but not normal ones','The checkpoint decides which chromosomes each cell gets'],x:'Normal cells take longer (30 vs. 18 min) but almost always give identical daughters. Waiting is the cost of accuracy.'}]},
+ {n:'Two nuclei, one cell',k:'CASE 4 · cytokinesis',h:'A drug that blocks the contractile ring',bg:'The contractile ring that pinches an animal cell in two is made of actin protein fibers. Some drugs stop actin fibers from forming.',me:'Dividing cells were treated with different doses of an actin-blocking drug. After 24 hours, the percent of cells with two nuclei was counted.',
+  fig:()=>lineFig({x:[0,2],y:[0,100],xt:[0,.5,1,1.5,2],yt:[0,20,40,60,80,100],xl:'Drug dose (µg/mL)',yl:'Cells with two nuclei (%)',lg:90,s:[{n:'Mean of 3 dishes ± SD',m:'o',d:[[0,2,1],[.5,15,4],[1,48,6],[1.5,72,5],[2,80,4]]}]}),
+  cap:'Figure 4. Percent of cells with two nuclei after 24 hours at each dose. Simulated data based on studies of actin-blocking drugs.',
+  q:[{q:'Which step of division does the drug block?',o:['Cytokinesis','Anaphase','Prophase','Metaphase'],x:'Two nuclei means mitosis finished: chromatids separated and nuclei formed. Only the splitting of the cytoplasm failed.'},
+     {q:'Why do two complete nuclei still form in the treated cells?',o:['Mitosis uses the spindle, which the drug does not block','The drug makes the cell copy its nucleus twice','The nuclei form during interphase, before the drug acts','The contractile ring builds the nuclei as it tightens'],x:'Dividing the nucleus depends on spindle microtubules. Only the actin ring, which divides the cytoplasm, is blocked.'},
+     {q:'What trend do the data show?',o:['More drug, more two-nucleus cells, leveling off near 80%','Higher doses give fewer cells with two nuclei, down near 2%','The dose has no clear effect; every dose gives about 50%','Any dose of the drug gives two nuclei in nearly every cell'],x:'The percent rises steeply from 0.5 to 1.5 µg/mL, then levels off between 1.5 and 2 µg/mL.'}]}];
+keyify(EX.flatMap(e=>e.q),[1,3,0,2,0,2,3,1,3,1,0,2]);
+let exC=store.get('exC',0),exI=store.get('exI',0);const exS=store.get('ex',{});
+function exRender(){const C=EX[exC];$('exCases').innerHTML=EX.map((e,j)=>`<button type="button" data-c="${j}" aria-current="${j===exC}" class="${e.q.every((_,k)=>exS[j+'-'+k])?'fin':''}">${j+1}. ${e.n}</button>`).join('');
+  $('exCases').querySelectorAll('button').forEach(b=>b.onclick=()=>{exC=+b.dataset.c;exI=0;store.set('exC',exC);exRender();});
+  $('exBrief').innerHTML=`<div class="kick">${C.k}</div><h3>${C.h}</h3><p><b>Background.</b> ${C.bg}</p><p><b>Method.</b> ${C.me}</p><figure>${C.fig()}<figcaption>${C.cap}</figcaption></figure>`;
+  const Q=C.q[exI],key=exC+'-'+exI,S=exS[key];
+  let h=`<div class="exprog"><span>Question ${exI+1} of ${C.q.length}</span><span>${C.q.filter((_,k)=>exS[exC+'-'+k]).length} answered</span></div><h3>${Q.q}</h3><div class="rvo">${Q.o.map((o,j)=>{let cls='';if(S){if(j===Q.a)cls='right';else if(S.pick===j)cls='wrong';}return`<button type="button" data-j="${j}" class="${cls}" ${S?'disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`;}).join('')}</div>`;
+  if(S)h+=`<div class="rvx ${S.ok?'':'no'}"><p><b>${S.ok?'Correct on the first try.':'Not on the first try.'}</b> ${Q.x}</p></div>`;
+  h+=`<div class="exnav"><button type="button" id="exB" ${exI===0&&exC===0?'disabled':''}>◀ Back</button><button type="button" id="exN" class="go">${exI<C.q.length-1?'Next ▶':exC<EX.length-1?'Next case ▶':'See my results card'}</button></div>`;
+  $('exQ').innerHTML=h;
+  $('exQ').querySelectorAll('.rvo button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;exS[key]={pick:j,ok:j===Q.a};store.set('ex',exS);exRender();});
+  $('exB').onclick=()=>{if(exI>0)exI--;else if(exC>0){exC--;exI=EX[exC].q.length-1;}store.set('exC',exC);exRender();};
+  $('exN').onclick=()=>{if(exI<C.q.length-1)exI++;else if(exC<EX.length-1){exC++;exI=0;}else{openCard();return;}store.set('exC',exC);exRender();};}
+
+/* =============== RESULTS CARD =============== */
+function openCard(){$('cardModal').hidden=false;$('cardName').value=store.get('ini','');$('cardPer').value=store.get('per','');cardBody();}
+function cardBody(){const ini=($('cardName').value||'').toUpperCase().trim(),per=$('cardPer').value.trim();store.set('ini',ini);store.set('per',per);
+  const MQ=RQ.filter(q=>q.tp!=='cx'),ans=RQ.map((q,j)=>q.tp!=='cx'&&rvS[j]).filter(Boolean),rc=ans.filter(s=>s.ok).length;const cxA=RQ.map((q,j)=>q.tp==='cx'&&rvS[j]).filter(Boolean),cxN=RQ.length-MQ.length;
+  const exA=Object.values(exS),ec=exA.filter(s=>s.ok).length;const dfirst=dr.first;const kn=Object.keys(kRec).length,kok=Object.values(kRec).filter(r=>r.ok).length;const nEx=EX.reduce((a,e)=>a+e.q.length,0);
+  const rows=Object.entries(TOP).filter(([k])=>k!=='cx').map(([k,n])=>{const qs=RQ.map((q,j)=>[q,j]).filter(([q])=>q.tp===k),a=qs.filter(([q,j])=>rvS[j]),ok=a.filter(([q,j])=>rvS[j].ok).length;const p=a.length?ok/a.length:null;const chip=p==null?'<span class="chip n">not tried</span>':p>=.8?'<span class="chip g">Got it</span>':p>=.5?'<span class="chip y">Almost</span>':'<span class="chip r">Review</span>';
+    return`<tr><td class="n">${n}</td><td><div class="rcbar"><i style="width:${p==null?0:p*100}%;background:${p==null?'#ccc':p>=.8?'#1f8a4c':p>=.5?'#e6a700':'#c92a2a'}"></i></div></td><td class="s">${ok}/${qs.length}</td><td>${chip}</td></tr>`;}).join('');
+  const miss=RQ.map((q,j)=>[q,j]).filter(([q,j])=>q.tp!=='cx'&&rvS[j]&&!rvS[j].ok);const steps=[...new Set(miss.map(([q])=>q.st))].sort((a,b)=>a-b);
+  $('cardBody').innerHTML=`<div class="rc"><div class="rchead"><div><div class="rckick">MITOSIS · RESULTS CARD</div><div class="rcname ${ini?'':'empty'}">${ini||'Type your initials above'}</div><div class="rcmeta">${per?'Period '+per+' · ':''}${new Date().toLocaleDateString()}</div></div><div class="rcbig"><b>${rc}/${MQ.length}</b><small>review, first try</small></div></div>
+   ${ans.length<MQ.length?`<div class="rcwarn">${MQ.length-ans.length} review question${MQ.length-ans.length===1?'':'s'} not answered yet.</div>`:''}
+   <div class="rcscores"><span>Name that phase: <b>${dfirst?dfirst.sc+'/10':'not finished'}</b></span><span>Break-it lab: <b>${kn}/${KO.length} run, ${kok} predicted</b></span><span>Extension: <b>${ec}/${exA.length||0}</b>${exA.length<nEx?` <small>(of ${nEx})</small>`:''}</span>${cxA.length?`<span style="color:var(--soft)">Optional connections: ${cxA.filter(s=>s.ok).length}/${cxN}</span>`:''}</div>
+   <table class="rctopics">${rows}</table>
+   ${steps.length?`<div class="rcrev"><p><b>Look again at these steps:</b></p>${steps.map(s=>`<button type="button" data-s="${s}">Step ${s}: ${STEPS[s].t}</button>`).join('')}</div>`:''}
+   <div class="rcfoot">Screenshot this card and turn it in as your teacher directs.</div></div>`;
+  $('cardBody').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('cardModal').hidden=true;tab('tabS');$('intro').classList.add('zoom');go(+b.dataset.s,true);});}
+$('cardName').oninput=cardBody;$('cardPer').oninput=cardBody;$('cardClose').onclick=()=>$('cardModal').hidden=true;$('rvCard').onclick=openCard;$('exCard').onclick=openCard;
+/* key modal */
+const ksv=(inner)=>`<svg viewBox="0 0 52 30">${inner}</svg>`;
+$('key').innerHTML=[[ksv('<rect x="14" y="4" width="9" height="22" rx="4.5" fill="#2f6fd1"/><rect x="25" y="4" width="9" height="22" rx="4.5" fill="#2f6fd1"/><circle cx="24" cy="13" r="3.4" fill="#26303f"/>'),'Chromosome: two sister chromatids joined at the centromere (dark dot)'],
+ [ksv('<line x1="4" y1="15" x2="48" y2="15" stroke="#3f8f5c" stroke-width="2"/><line x1="4" y1="15" x2="48" y2="6" stroke="#3f8f5c" stroke-width="1.5"/>'),'Spindle fibers (microtubules)'],
+ [ksv('<rect x="20" y="13" width="10" height="5" fill="#c2552c"/><rect x="23" y="9" width="5" height="12" fill="#c2552c"/>'),'Centrosome (spindle pole)'],
+ [ksv('<path d="M6 26 A22 22 0 0 1 46 26" fill="none" stroke="#6f86b8" stroke-width="3"/><path d="M11 26 A16 16 0 0 1 41 26" fill="none" stroke="#6f86b8" stroke-width="1.5"/>'),'Nuclear envelope (double membrane)'],
+ [ksv('<ellipse cx="26" cy="15" rx="22" ry="11" fill="#fcf1ea" stroke="#c98a6a" stroke-width="2.5"/>'),'Cell membrane and cytoplasm'],
+ [ksv('<ellipse cx="26" cy="8" rx="7" ry="4" fill="#a3362b"/><ellipse cx="26" cy="23" rx="7" ry="4" fill="#a3362b"/>'),'Contractile ring (seen edge-on)'],
+ [ksv('<rect x="22" y="2" width="8" height="26" fill="#6f9a46"/>'),'Plant cell wall and cell plate'],
+ [ksv('<rect width="52" height="30" rx="5" fill="#04060b"/><circle cx="17" cy="15" r="6" fill="#6f9bff"/><line x1="28" y1="15" x2="48" y2="15" stroke="#45e07a" stroke-width="2"/>'),'Fluorescent stain: DNA blue, spindle green'],
+ [ksv('<rect width="52" height="30" rx="5" fill="#f2dbe7"/><circle cx="26" cy="15" r="9" fill="#caa2d3"/><circle cx="29" cy="12" r="3" fill="#4a1d5e"/>'),'Root-tip stain: DNA and chromosomes dark purple']].map(([s,t])=>`${s}<span>${t}</span>`).join('');
+$('try').innerHTML=['Pause at step 3 and step 5. How does each step make sure both cells get one copy of every chromosome?','Switch to the stained-slide view and replay steps 1–7. What tells you each phase without labels?','Compare step 7 and step 9. Why do plant and animal cells finish differently?','Before each Break-it run, say your prediction out loud and give a reason.'].map(t=>`<li>${t}</li>`).join('');
+$('lim').textContent='Model simplifications: only 4 chromosomes are shown (human cells have 46). Real chromosomes are packed more tightly, and many more spindle fibers attach to each one. Fibers that run from pole to pole without touching a chromosome are left out to keep the picture simple. Prometaphase is shown as late prophase. Real stained slides are blurrier than these renderings.';
+$('keyBtn').onclick=()=>$('keyModal').hidden=false;$('keyClose').onclick=()=>$('keyModal').hidden=true;
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.hidden=true);});
+/* start */
+kUI();
+if(store.get('intro',0)){$('intro').classList.add('zoom');}
+const t0=store.get('tab','tabS');if(t0!=='tabS')tab(t0);
+Object.assign(window.__mit,{RQ,EX,KO,PHZ,tab,dr,newSet,drawDrill,drawEx,drawLab,openCard,showQ,tapHit,tapGeom,rvS,exS,kRec,setRv:i=>{rvI=i;showQ();},setEx:(c,i)=>{exC=c;exI=i;exRender();},setK:(k,T,p)=>{kSel=k;kT=T;kPick=p==null?null:p;kUI();drawLab();},setEx2:(p,s)=>{exPh=p;exSty=s;drawEx();}});
+}
+</script>
+</body>
+</html>
